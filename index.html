@@ -544,27 +544,200 @@
     /* Wider canvas than reading width, still centered & symmetric */
     #infoperhour-page {
       max-width: 1200px;
+      --c-ai: #2563eb;
+      --c-sys: #0f766e;
+      --c-write: #b45309;
+      --c-sci: #7c3aed;
+      --c-design: #be185d;
+      --c-mkt: #4d7c0f;
+      --panel-bg: rgba(17, 17, 17, 0.02);
+      --panel-hover: rgba(17, 17, 17, 0.05);
     }
 
-    /* Search & Filter Section */
-    .infoperhour-controls {
-      margin-bottom: 1.25rem;
+    @media (prefers-color-scheme: dark) {
+      #infoperhour-page {
+        --c-ai: #60a5fa;
+        --c-sys: #2dd4bf;
+        --c-write: #fbbf24;
+        --c-sci: #a78bfa;
+        --c-design: #f472b6;
+        --c-mkt: #a3e635;
+        --panel-bg: rgba(255, 255, 255, 0.03);
+        --panel-hover: rgba(255, 255, 255, 0.07);
+      }
+    }
+
+    .infoperhour-description {
+      margin-bottom: 1.15rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--rule);
+      color: var(--muted);
+      max-width: var(--max-measure);
+    }
+
+    .infoperhour-description p {
+      margin: 0;
+    }
+
+    /* Telemetry Apparatus Strip */
+    .atlas-telemetry {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--panel-bg);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .telemetry-cell {
+      padding: .65rem .85rem;
+      border-right: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
+      gap: .15rem;
+    }
+
+    .telemetry-cell:last-child {
+      border-right: 0;
+    }
+
+    .telemetry-label {
+      font-family: var(--font-apparatus);
+      font-size: .62rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .telemetry-val {
+      font-family: var(--font-apparatus);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .explored-bar {
+      height: 3px;
+      background: var(--rule);
+      border-radius: 2px;
+      margin-top: .25rem;
+      overflow: hidden;
+    }
+
+    .explored-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--link);
+      transition: width .3s var(--ease);
+    }
+
+    /* Spotlight / Serendipity Card */
+    .spotlight-card {
+      display: none;
+      margin-bottom: 1.15rem;
+      padding: .9rem 1.05rem;
+      border: 1px solid var(--link);
+      border-left: 3px solid var(--link);
+      border-radius: 6px;
+      background: var(--accent-soft);
+      animation: pageFade .2s var(--ease);
+    }
+
+    .spotlight-card.open {
+      display: block;
+    }
+
+    .spotlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: .75rem;
+      flex-wrap: wrap;
+      margin-bottom: .4rem;
+    }
+
+    .spotlight-kicker {
+      font-family: var(--font-apparatus);
+      font-size: .68rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--link);
+      font-weight: 700;
+    }
+
+    .spotlight-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .spotlight-identity {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      min-width: 0;
+    }
+
+    .spotlight-identity img {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+    }
+
+    .spotlight-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .spotlight-meta {
+      font-family: var(--font-apparatus);
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    .spotlight-actions {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      flex-wrap: wrap;
+    }
+
+    /* Command Toolbar */
+    .infoperhour-controls {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
       align-items: stretch;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      flex-wrap: wrap;
     }
 
     .search-container {
       position: relative;
-      width: 100%;
+      flex: 1 1 260px;
+      min-width: 200px;
     }
 
     /* A ruled field, not a pill — matches the hairline typography */
     #site-search {
       width: 100%;
-      padding: .5rem 0 .5rem 1.6rem;
-      font-size: 1rem;
+      padding: .48rem 2.2rem .48rem 1.55rem;
+      font-size: .96rem;
       border: 0;
       border-bottom: 1px solid var(--rule);
       border-radius: 0;
@@ -580,7 +753,6 @@
       opacity: .7;
     }
 
-    /* Search Icon */
     .search-icon {
       position: absolute;
       left: 0;
@@ -592,12 +764,181 @@
       height: 1rem;
     }
 
+    .search-kbd {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-apparatus);
+      font-size: .65rem;
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: .05rem .35rem;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: .2rem .35rem;
+      display: none;
+    }
+
+    .search-container.has-query .search-kbd {
+      display: none;
+    }
+
+    .search-container.has-query .search-clear {
+      display: block;
+    }
+
     #site-search:focus {
       outline: none;
       border-color: var(--ink);
     }
 
-    /* Category filters as a mono keyword rail, not buttons */
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      flex-wrap: wrap;
+    }
+
+    .app-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .34rem .62rem;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-apparatus);
+      font-size: .7rem;
+      letter-spacing: .02em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+
+    .app-btn:hover {
+      border-color: var(--ink);
+      background: var(--panel-hover);
+      text-decoration: none;
+    }
+
+    .app-btn.active {
+      border-color: var(--link);
+      background: var(--accent-soft);
+      color: var(--link);
+      font-weight: 700;
+    }
+
+    .app-select {
+      padding: .32rem .5rem;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-apparatus);
+      font-size: .7rem;
+      cursor: pointer;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .segmented button {
+      border: 0;
+      border-right: 1px solid var(--rule);
+      background: transparent;
+      color: var(--muted);
+      padding: .32rem .6rem;
+      font-family: var(--font-apparatus);
+      font-size: .68rem;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+
+    .segmented button:last-child {
+      border-right: 0;
+    }
+
+    .segmented button:hover {
+      color: var(--ink);
+      background: var(--panel-hover);
+    }
+
+    .segmented button.active {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    /* Quick Status & Macro-Cluster Filters */
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem;
+      flex-wrap: wrap;
+    }
+
+    .cluster-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      align-items: center;
+    }
+
+    .cluster-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .22rem .52rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-apparatus);
+      font-size: .67rem;
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .cluster-pill:hover {
+      color: var(--ink);
+      border-color: var(--muted);
+    }
+
+    .cluster-pill.active {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--panel-hover);
+      font-weight: 700;
+    }
+
+    .cluster-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    /* Category filters as a mono keyword rail */
     .category-filters {
       display: flex;
       flex-wrap: wrap;
@@ -642,16 +983,433 @@
       display: inline-block;
     }
 
-    .infoperhour-description {
-      margin-bottom: 1.5rem;
-      padding-left: 1rem;
-      border-left: 2px solid var(--rule);
-      color: var(--muted);
-      max-width: var(--max-measure);
+    /* The "All topics" toggle only exists for the narrow keyword rail */
+    #category-more {
+      display: none;
     }
 
-    .infoperhour-description p {
-      margin: 0;
+    #category-more[hidden] {
+      display: none !important;
+    }
+
+    /* Active Filter Chips */
+    .active-filters {
+      display: none;
+      align-items: center;
+      gap: .45rem;
+      flex-wrap: wrap;
+      font-family: var(--font-apparatus);
+      font-size: .68rem;
+      color: var(--muted);
+    }
+
+    .active-filters.visible {
+      display: flex;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .15rem .45rem;
+      border: 1px solid var(--link);
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--link);
+      cursor: pointer;
+      font-family: var(--font-apparatus);
+      font-size: .66rem;
+    }
+
+    /* ===== Atlas & Graphs Deck ===== */
+    .atlas-deck {
+      margin-bottom: 1.35rem;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1rem;
+    }
+
+    .atlas-deck.is-collapsed {
+      display: none;
+    }
+
+    .atlas-card {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--panel-bg);
+      padding: .85rem 1rem;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+
+    .atlas-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+
+    .atlas-card-title {
+      font-family: var(--font-apparatus);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .atlas-card-sub {
+      font-family: var(--font-apparatus);
+      font-size: .65rem;
+      color: var(--muted);
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .treemap-tile {
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+
+    .treemap-tile rect {
+      stroke: var(--bg);
+      stroke-width: 1.5;
+      transition: opacity .15s, stroke-width .15s;
+    }
+
+    .treemap-tile:hover rect,
+    .treemap-tile.active rect {
+      stroke: var(--ink);
+      stroke-width: 2;
+    }
+
+    .treemap-tile text {
+      pointer-events: none;
+      font-family: var(--font-apparatus);
+      fill: #fff;
+    }
+
+    .radar-legend {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      flex-wrap: wrap;
+      font-family: var(--font-apparatus);
+      font-size: .64rem;
+      color: var(--muted);
+    }
+
+    .radar-swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: .3rem;
+    }
+
+    .era-band {
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+
+    .era-band:hover {
+      opacity: .88;
+    }
+
+    .format-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+
+    .format-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .22rem .5rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-apparatus);
+      font-size: .65rem;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+
+    .format-pill:hover {
+      border-color: var(--ink);
+      background: var(--panel-hover);
+    }
+
+    .format-pill.active {
+      border-color: var(--link);
+      background: var(--accent-soft);
+      color: var(--link);
+      font-weight: 700;
+    }
+
+    .fresh-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      padding-top: .45rem;
+      border-top: 1px dashed var(--rule);
+      align-items: center;
+    }
+
+    .fresh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .28rem;
+      padding: .14rem .42rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      font-family: var(--font-apparatus);
+      font-size: .64rem;
+      color: var(--ink);
+      text-decoration: none;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .fresh-pill:hover {
+      border-color: var(--link);
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    /* Spotlight Nearest Neighbors & Reading Trio */
+    .neighbors-strip {
+      margin-top: .65rem;
+      padding-top: .55rem;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      flex-wrap: wrap;
+    }
+
+    .neighbor-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .18rem .46rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-apparatus);
+      font-size: .65rem;
+      cursor: pointer;
+    }
+
+    .neighbor-btn:hover {
+      border-color: var(--link);
+      color: var(--link);
+    }
+
+    .trio-panel {
+      display: none;
+      margin-bottom: 1.15rem;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: .85rem 1rem;
+      background: var(--panel-bg);
+    }
+
+    .trio-panel.open {
+      display: block;
+    }
+
+    .trio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      margin-top: .6rem;
+    }
+
+    .trio-item {
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: .65rem .75rem;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+      min-width: 0;
+    }
+
+    .trio-item-role {
+      font-family: var(--font-apparatus);
+      font-size: .6rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--link);
+      font-weight: 700;
+    }
+
+    .trio-item-title {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .trio-item-title:hover {
+      color: var(--link);
+      text-decoration: underline;
+    }
+
+    .trio-item-meta {
+      font-family: var(--font-apparatus);
+      font-size: .65rem;
+      color: var(--muted);
+    }
+
+    /* ===== Constellation / Intellectual Universe Canvas ===== */
+    .constellation-panel {
+      display: none;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--panel-bg);
+      margin-top: .75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .constellation-panel.active {
+      display: block;
+    }
+
+    .constellation-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .6rem .9rem;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+
+    .time-scrubber {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .45rem .9rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-apparatus);
+      font-size: .67rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .time-scrubber input[type="range"] {
+      flex: 1 1 180px;
+      accent-color: var(--link);
+      cursor: pointer;
+    }
+
+    .constellation-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 580px;
+    }
+
+    #constellation-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #constellation-canvas.is-hovering {
+      cursor: pointer;
+    }
+
+    .graph-tooltip {
+      position: absolute;
+      pointer-events: none;
+      display: none;
+      z-index: 20;
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      border-radius: 5px;
+      padding: .48rem .68rem;
+      box-shadow: var(--shadow-md);
+      max-width: 280px;
+    }
+
+    .graph-tooltip strong {
+      display: block;
+      font-size: .85rem;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .graph-tooltip span {
+      display: block;
+      font-family: var(--font-apparatus);
+      font-size: .66rem;
+      color: var(--muted);
+      margin-top: .15rem;
+    }
+
+    @media (max-width: 820px) {
+      .trio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== Cluster Groups View ===== */
+    .cluster-groups {
+      display: none;
+      margin-top: 1rem;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .cluster-groups.active {
+      display: flex;
+    }
+
+    .cluster-group-box {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: .9rem 1rem;
+      background: var(--panel-bg);
+    }
+
+    .cluster-group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .75rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: .45rem;
+    }
+
+    .cluster-group-title {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: 1.05rem;
+      font-weight: 600;
     }
 
     /* Loading State */
@@ -662,30 +1420,25 @@
       font-style: italic;
     }
 
-    /* ===== Infoperhour: a typographic index, not a card grid =====
-       Rows of hairline-ruled entries: favicon mark, name in prose voice,
-       domain and category in the apparatus voice, aligned in columns. */
+    /* ===== Infoperhour: a typographic index ===== */
     .website-grid {
-      margin: 1.5rem 0 0;
+      margin: 1rem 0 0;
       border-top: 1px solid var(--rule);
-      /* Reserve row height so filtering doesn't reflow the page */
       contain: layout style;
     }
 
     .website-tile {
       display: grid;
-      grid-template-columns: 1.1rem minmax(0, 1fr) minmax(0, 14rem) 7.5rem;
-      align-items: baseline;
-      gap: 0 .85rem;
-      padding: .5rem .35rem;
+      grid-template-columns: 10px 1.1rem minmax(0, 1fr) minmax(0, 12.5rem) 7.2rem 1.4rem;
+      align-items: center;
+      gap: 0 .7rem;
+      padding: .48rem .35rem;
       border-bottom: 1px solid var(--rule);
       text-decoration: none;
       color: var(--ink);
       transition: background .12s linear;
-      /* Skip layout/paint for offscreen rows; the size hint keeps the
-         scrollbar honest so skipping doesn't cause jumpy scrolling. */
       content-visibility: auto;
-      contain-intrinsic-size: auto 2.1rem;
+      contain-intrinsic-size: auto 2.15rem;
     }
 
     .website-tile:hover {
@@ -697,20 +1450,49 @@
       color: var(--ink);
     }
 
+    .website-tile.is-visited .website-name {
+      opacity: .76;
+    }
+
     .website-icon {
       width: 16px;
       height: 16px;
       object-fit: contain;
-      align-self: center;
       border-radius: 3px;
     }
 
+    .website-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      min-width: 0;
+    }
+
     .website-name {
-      font-size: .95rem;
+      font-size: .94rem;
       line-height: 1.35;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    .badge-new {
+      flex: none;
+      font-family: var(--font-apparatus);
+      font-size: .56rem;
+      letter-spacing: .06em;
+      padding: .04rem .3rem;
+      border: 1px solid var(--link);
+      color: var(--link);
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .badge-visited {
+      flex: none;
+      font-family: var(--font-apparatus);
+      font-size: .65rem;
+      color: var(--link);
     }
 
     .website-tile:hover .website-name {
@@ -730,19 +1512,54 @@
 
     .website-category {
       text-align: right;
-      opacity: .75;
+      opacity: .8;
+    }
+
+    .star-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .9rem;
+      line-height: 1;
+      padding: .15rem;
+      opacity: .55;
+      transition: opacity .15s, color .15s, transform .15s;
+    }
+
+    .star-btn:hover,
+    .star-btn.starred {
+      opacity: 1;
+      color: #d97706;
+      transform: scale(1.12);
     }
 
     @media (prefers-color-scheme: dark) {
       #site-search {
-        background: rgba(255, 255, 255, 0.05);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .star-btn.starred {
+        color: #fbbf24;
       }
     }
 
     /* Narrow: drop the domain column, then the category */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
+      .atlas-telemetry {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .telemetry-cell {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .atlas-deck {
+        grid-template-columns: 1fr;
+      }
+
       .website-tile {
-        grid-template-columns: 1.1rem minmax(0, 1fr) 7rem;
+        grid-template-columns: 10px 1.1rem minmax(0, 1fr) 6.5rem 1.4rem;
       }
 
       .website-url {
@@ -751,12 +1568,20 @@
     }
 
     @media (max-width: 560px) {
+      .atlas-telemetry {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .website-tile {
-        grid-template-columns: 1.1rem minmax(0, 1fr);
+        grid-template-columns: 10px 1.1rem minmax(0, 1fr) 1.4rem;
       }
 
       .website-category {
         display: none;
+      }
+
+      .constellation-canvas-wrap {
+        height: 400px;
       }
     }
 
@@ -778,8 +1603,13 @@
       background: var(--bg);
       border-bottom: 1px solid var(--rule);
       padding: .75rem 1rem;
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
       align-items: center;
       justify-content: space-between;
+      /* keeps the bar opaque while content scrolls under it */
+      -webkit-backdrop-filter: saturate(180%) blur(8px);
+      backdrop-filter: saturate(180%) blur(8px);
     }
 
     .mobile-brand {
@@ -808,6 +1638,18 @@
       border-bottom: 1px solid var(--rule);
       background: var(--bg);
       padding: .75rem 1rem 1rem;
+      position: sticky;
+      top: 3.5rem;
+      z-index: 999;
+      max-height: calc(100vh - 3.5rem);
+      max-height: calc(100dvh - 3.5rem);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: var(--shadow-md);
+    }
+
+    #mobile-menu.open {
+      display: block;
     }
 
     #mobile-menu ul {
@@ -895,15 +1737,313 @@
         display: flex;
       }
 
-      /* Roomier touch targets on mobile */
+      /* Roomier touch targets on mobile without exploding the keyword rail */
       .category-btn {
-        padding: .55rem 1rem;
-        font-size: .9rem;
+        padding: .3rem 0;
+        font-size: .78rem;
       }
 
       #site-search {
         font-size: 16px;
         /* prevents iOS zoom-on-focus */
+      }
+
+      /* ---- Touch ergonomics: controls need real tap area ---- */
+      .app-btn,
+      .format-pill,
+      .cluster-pill,
+      .neighbor-btn {
+        min-height: 36px;
+        padding-top: .45rem;
+        padding-bottom: .45rem;
+        font-size: .74rem;
+      }
+
+      .segmented button {
+        min-height: 36px;
+        padding: .45rem .7rem;
+        font-size: .72rem;
+      }
+
+      .app-select {
+        min-height: 36px;
+        font-size: .74rem;
+        /* 16px avoids iOS zoom when the picker opens */
+        padding: .4rem .55rem;
+      }
+
+      .star-btn {
+        min-width: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.05rem;
+        opacity: .7;
+        /* no hover on touch, so keep stars legible */
+      }
+
+      .fresh-pill {
+        min-height: 32px;
+        padding: .35rem .5rem;
+        max-width: 100%;
+      }
+
+      /* The "/" shortcut hint is meaningless without a keyboard */
+      .search-kbd {
+        display: none;
+      }
+
+      #site-search {
+        padding-right: 2.6rem;
+      }
+
+      .search-clear {
+        min-width: 40px;
+        min-height: 40px;
+        font-size: 1.35rem;
+      }
+
+      /* ---- Density: trim the vertical runway before content ---- */
+      .toolbar-row {
+        gap: .55rem;
+      }
+
+      .toolbar-actions {
+        gap: .4rem;
+      }
+
+      /* Give the index its own breathing room on a phone */
+      .website-tile {
+        padding: .62rem .35rem;
+        contain-intrinsic-size: auto 2.6rem;
+      }
+
+      .website-name {
+        font-size: .97rem;
+      }
+
+      /* Charts get taller viewBox room; keep labels readable */
+      .atlas-card {
+        padding: .8rem .85rem;
+      }
+
+      .infoperhour-description {
+        padding-left: .85rem;
+        font-size: .95rem;
+      }
+
+      .telemetry-cell {
+        padding: .6rem .7rem;
+      }
+
+      .cluster-group-box {
+        padding: .8rem .85rem;
+      }
+
+      /* Blockquotes in About were set inline at .9rem — keep them readable */
+      blockquote {
+        padding-left: .9rem;
+      }
+
+      /* The sticky bar would otherwise sit on top of a jumped-to heading */
+      .page > header,
+      main {
+        scroll-margin-top: 4.25rem;
+      }
+
+      /* Respect notch / rounded-corner insets */
+      .container {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+      }
+
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    }
+
+    /* ---- Phones proper ---- */
+    @media (max-width: 560px) {
+      html {
+        font-size: 16px;
+      }
+
+      .container {
+        padding: 0 .9rem;
+      }
+
+      main {
+        padding: 1.25rem 0 2rem;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      h2 {
+        font-size: 1.02rem;
+        margin-top: 1.6rem;
+      }
+
+      /* The category rail is 46 keywords deep; cap it and let it expand */
+      .category-filters {
+        max-height: 7.8rem;
+        overflow: hidden;
+        position: relative;
+        transition: max-height .25s var(--ease);
+      }
+
+      .category-filters.expanded {
+        max-height: 60rem;
+      }
+
+      .category-rail-wrap {
+        position: relative;
+      }
+
+      .category-rail-wrap::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 2.1rem;
+        height: 2rem;
+        background: linear-gradient(to bottom, transparent, var(--bg));
+        pointer-events: none;
+        opacity: 1;
+        transition: opacity .2s var(--ease);
+      }
+
+      .category-rail-wrap.is-expanded::after {
+        opacity: 0;
+      }
+
+      #category-more {
+        display: inline-flex;
+        margin-top: .4rem;
+      }
+
+      /* Toolbar: view switch and sort get full rows, actions pair up two-up */
+      .toolbar-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .4rem;
+      }
+
+      .segmented,
+      .app-select {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .segmented button {
+        flex: 1 1 0;
+      }
+
+      .toolbar-actions .app-btn {
+        justify-content: center;
+      }
+
+      .spotlight-card,
+      .trio-panel {
+        padding: .8rem .85rem;
+      }
+
+      .spotlight-main,
+      .spotlight-top {
+        gap: .5rem;
+      }
+
+      .spotlight-title {
+        font-size: 1.05rem;
+      }
+
+      .spotlight-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .4rem;
+      }
+
+      .spotlight-actions .app-btn {
+        justify-content: center;
+      }
+
+      /* Universe view: the bar's three groups each want a full row */
+      .constellation-bar {
+        gap: .55rem;
+      }
+
+      #universe-lens-tabs {
+        width: 100%;
+      }
+
+      #universe-lens-tabs button {
+        flex: 1 1 0;
+        padding: .45rem .3rem;
+        font-size: .64rem;
+      }
+
+      #constellation-hint {
+        order: 3;
+        font-size: .62rem;
+        line-height: 1.45;
+      }
+
+      .time-scrubber {
+        gap: .45rem .55rem;
+      }
+
+      .time-scrubber input[type="range"] {
+        flex: 1 1 100%;
+        height: 28px;
+        /* fat enough to grab with a thumb */
+      }
+
+      .graph-tooltip {
+        max-width: 72vw;
+      }
+
+      footer {
+        margin-top: 2rem;
+        font-size: .9rem;
+      }
+    }
+
+    /* Very narrow (iPhone SE and similar) */
+    @media (max-width: 380px) {
+      .website-tile {
+        grid-template-columns: 8px 1rem minmax(0, 1fr) 2.5rem;
+        gap: 0 .5rem;
+      }
+
+      .telemetry-val {
+        font-size: .95rem;
+      }
+
+      .toolbar-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Touch devices: hover styles never un-stick, so neutralize the risky ones */
+    @media (hover: none) {
+      .website-tile:hover {
+        background: transparent;
+      }
+
+      .website-tile:active {
+        background: var(--accent-soft);
+      }
+
+      .read-more:hover {
+        transform: none;
+      }
+
+      .star-btn:hover {
+        transform: none;
       }
     }
 
@@ -1090,28 +2230,154 @@
         </header>
         <section>
           <div class="infoperhour-description">
-            <p>A curated collection of websites I visit regularly for learning, inspiration, and staying up-to-date with
-              technology, programming, and ideas. These are the sources I turn to when I want to absorb quality
-              information and perspectives.</p>
+            <p>A living index of websites I return to for learning, signal, and rabbit holes across technology, science, writing, and craft.</p>
           </div>
 
-          <!-- Search & Filter Controls -->
+          <!-- Live Telemetry Strip -->
+          <div class="atlas-telemetry" id="atlas-telemetry">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Sources</span>
+              <span class="telemetry-val" id="stat-total">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Topics</span>
+              <span class="telemetry-val" id="stat-topics">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Unique Hosts</span>
+              <span class="telemetry-val" id="stat-hosts">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Latest Entry</span>
+              <span class="telemetry-val" id="stat-latest">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Explored</span>
+              <span class="telemetry-val" id="stat-explored">0 / 0</span>
+              <div class="explored-bar" aria-hidden="true"><div class="explored-bar-fill" id="explored-bar-fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Rabbit Hole Spotlight (with 5 Nearest Intellectual Neighbors) -->
+          <div class="spotlight-card" id="spotlight-card" aria-live="polite"></div>
+
+          <!-- Cross-Pollinate Reading Trio -->
+          <div class="trio-panel" id="trio-panel" aria-live="polite"></div>
+
+          <!-- Interactive Atlas & Graphs Deck -->
+          <div class="atlas-deck" id="atlas-deck">
+            <div class="atlas-card">
+              <div class="atlas-card-head">
+                <span class="atlas-card-title">Topic Mosaic &amp; Cluster Share</span>
+                <span class="atlas-card-sub" id="topic-chart-sub">Click any tile or cluster segment to filter</span>
+              </div>
+              <svg class="chart-svg" id="cluster-ribbon-svg" viewBox="0 0 560 36" aria-label="Macro-cluster share ribbon"></svg>
+              <svg class="chart-svg" id="treemap-svg" viewBox="0 0 560 226" aria-label="Interactive topic treemap mosaic"></svg>
+              <div class="format-pills" id="format-pills" aria-label="Filter by content format"></div>
+            </div>
+
+            <div class="atlas-card">
+              <div class="atlas-card-head">
+                <span class="atlas-card-title">Curiosity Radar &amp; Era Drift</span>
+                <div class="radar-legend">
+                  <span><span class="radar-swatch" style="background:var(--ink);opacity:.35"></span>All-Time</span>
+                  <span><span class="radar-swatch" style="background:var(--link)"></span>Last 45 Added</span>
+                </div>
+              </div>
+              <svg class="chart-svg" id="radar-chart-svg" viewBox="0 0 420 176" aria-label="Curiosity radar comparing all-time vs recent momentum"></svg>
+              <svg class="chart-svg" id="era-stream-svg" viewBox="0 0 420 76" aria-label="Chronological era curiosity drift chart"></svg>
+              <div class="fresh-strip" id="fresh-strip"></div>
+            </div>
+          </div>
+
+          <!-- Command Toolbar -->
           <div class="infoperhour-controls">
-            <div class="search-container">
-              <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <input type="text" id="site-search" placeholder="Search websites..." aria-label="Search websites">
+            <div class="toolbar-row">
+              <div class="search-container" id="search-container">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" id="site-search" placeholder="Search websites, domains, concepts, or formats…" aria-label="Search websites">
+                <span class="search-kbd" aria-hidden="true">/</span>
+                <button type="button" class="search-clear" id="search-clear" title="Clear search" aria-label="Clear search">×</button>
+              </div>
+
+              <div class="toolbar-actions">
+                <div class="segmented" role="group" aria-label="View mode">
+                  <button type="button" class="active" data-view="index">Index</button>
+                  <button type="button" data-view="clusters">Clusters</button>
+                  <button type="button" data-view="constellation">Universe</button>
+                </div>
+                <select class="app-select" id="sort-select" aria-label="Sort websites">
+                  <option value="alpha">Sort: A → Z</option>
+                  <option value="newest">Sort: Newest Added</option>
+                  <option value="saved">Sort: Saved ★ First</option>
+                  <option value="unexplored">Sort: Unexplored First</option>
+                </select>
+                <button type="button" class="app-btn" id="surprise-btn" title="Pick a random site (R)">🎲 Surprise Me</button>
+                <button type="button" class="app-btn" id="trio-btn" title="Generate 3 cross-domain reads">⚡ Reading Trio</button>
+                <button type="button" class="app-btn active" id="toggle-graphs-btn" aria-expanded="true">📊 Atlas</button>
+                <button type="button" class="app-btn" id="export-saved-btn" title="Export saved bookmarks as Markdown">↓ Export ★</button>
+              </div>
             </div>
-            <div class="category-filters" id="category-filters">
-              <!-- populated by JS -->
+
+            <div class="filter-strip">
+              <div class="cluster-pills" id="cluster-pills"></div>
+              <div class="cluster-pills" id="status-pills">
+                <button type="button" class="cluster-pill active" data-status="all">All</button>
+                <button type="button" class="cluster-pill" data-status="new">Freshly Added</button>
+                <button type="button" class="cluster-pill" data-status="saved">Saved ★ (<span id="saved-count">0</span>)</button>
+                <button type="button" class="cluster-pill" data-status="unexplored">Unexplored</button>
+              </div>
+            </div>
+
+            <div class="category-rail-wrap" id="category-rail-wrap">
+              <div class="category-filters" id="category-filters"></div>
+              <button type="button" class="app-btn" id="category-more" aria-expanded="false"
+                aria-controls="category-filters" hidden>All topics ▾</button>
+            </div>
+
+            <div class="active-filters" id="active-filters">
+              <span id="match-summary"></span>
+              <div id="filter-chips" style="display:inline-flex;gap:.35rem;flex-wrap:wrap;"></div>
             </div>
           </div>
 
-          <div id="loading-state">Loading resources...</div>
-          <div class="website-grid" id="website-grid" style="display:none"><!-- populated by JS --></div>
+          <div id="loading-state">Loading atlas &amp; resources…</div>
+
+          <!-- View 1: Typographic Index -->
+          <div class="website-grid" id="website-grid" style="display:none"></div>
+
+          <!-- View 2: Macro-Cluster Groups -->
+          <div class="cluster-groups" id="cluster-groups"></div>
+
+          <!-- View 3: Interactive Intellectual Universe Graph -->
+          <div class="constellation-panel" id="constellation-panel">
+            <div class="constellation-bar">
+              <div class="segmented" id="universe-lens-tabs" role="group" aria-label="Universe lens">
+                <button type="button" class="active" data-lens="semantic">Semantic Bridges</button>
+                <button type="button" data-lens="spiral">Growth Spiral</button>
+                <button type="button" data-lens="format">Format Orbits</button>
+              </div>
+              <span class="atlas-card-sub" id="constellation-hint">Hover to trace cross-cluster bridges • Drag or scroll to zoom • Click star to inspect</span>
+              <div style="display:flex;gap:.4rem;align-items:center;">
+                <button type="button" class="app-btn" id="constellation-fit">⌖ Fit</button>
+                <button type="button" class="app-btn" id="constellation-reheat">↻ Re-layout</button>
+              </div>
+            </div>
+            <div class="time-scrubber">
+              <button type="button" class="app-btn" id="timeline-play-btn">▶ Replay Growth</button>
+              <span>Timeline:</span>
+              <input type="range" id="timeline-slider" min="1" max="239" value="239" aria-label="Chronological entry cutoff">
+              <strong id="timeline-readout" style="color:var(--ink);">All 239 entries</strong>
+            </div>
+            <div class="constellation-canvas-wrap">
+              <canvas id="constellation-canvas"></canvas>
+              <div class="graph-tooltip" id="graph-tooltip"></div>
+            </div>
+          </div>
         </section>
       </article>
 
@@ -1167,11 +2433,42 @@
       { org: "HackerRank", role: "GTM", when: "July 2025 – Present" },
     ];
 
-    // === Infoperhour (Dynamic) ===
-    let WEBSITES = [];        // Stores the full list of objects: {url, name, category}
-    let FILTERED_SITES = [];  // Stores currently visible sites
+    // === Infoperhour Atlas (Dynamic) ===
+    let WEBSITES = [];
+    let FILTERED_SITES = [];
+    let SEMANTIC_BRIDGES = []; // Cross-cluster concept & domain-root connections
     let CATEGORIES = new Set();
     let currentCategory = 'All';
+    let currentCluster = 'all';
+    let currentFormat = 'all';
+    let currentEra = 0; // 0 = all eras, 1..5 = specific chronological era
+    let currentStatus = 'all';
+    let currentSort = 'alpha';
+    let currentView = 'index';
+    let currentLens = 'semantic'; // 'semantic' | 'spiral' | 'format'
+    let timelineCutoff = 9999;
+    let spotlightSite = null;
+
+    const VISITED_KEY = 'infoperhour_visited_v1';
+    const SAVED_KEY = 'infoperhour_saved_v1';
+    const NEW_TAIL_COUNT = 12;
+
+    const MACRO_CLUSTERS = [
+      { id: 'ai', label: 'AI & Intelligence', short: 'AI', colorVar: '--c-ai', cats: ['AI/ML', 'AI', 'Data Science'] },
+      { id: 'sys', label: 'Systems & Code', short: 'Systems', colorVar: '--c-sys', cats: ['Tech', 'Technology', 'Programming', 'Software Engineering', 'Engineering', 'Hacking', 'Security', 'Database', 'DevOps', 'Semiconductors', 'Browser', 'Apps', 'Tech News', 'Technology History'] },
+      { id: 'write', label: 'Writing & Ideas', short: 'Writing', colorVar: '--c-write', cats: ['Writing', 'Books', 'Philosophy', 'Literature', 'History', 'Culture', 'Politics', 'Education'] },
+      { id: 'sci', label: 'Science & Frontier', short: 'Science', colorVar: '--c-sci', cats: ['Science', 'Research', 'Space', 'Mathematics', 'Aviation', 'Defense', 'Energy', 'Health'] },
+      { id: 'design', label: 'Design & Craft', short: 'Design', colorVar: '--c-design', cats: ['Design', 'Art', 'Data Visualization', 'Games', 'Audio', 'Simulation', 'Maps'] },
+      { id: 'mkt', label: 'Markets & Building', short: 'Markets', colorVar: '--c-mkt', cats: ['Finance', 'Business', 'Product', 'Economics', 'Venture Capital', 'Crypto'] }
+    ];
+
+    const FORMAT_TYPES = [
+      'Essays & Blogs',
+      'Labs & Research',
+      'Tools & Maps',
+      'Archives & Books',
+      'Directories'
+    ];
 
     // === Blog (Dynamic) ===
     let BLOG_POSTS = []; // Fetched from blog/index.json
@@ -1222,10 +2519,15 @@
     };
     function showPage(key, title) {
       document.title = title || PAGE_TITLES[key] || PAGE_TITLES.about;
-      if (key === 'infoperhour') initInfoperhour();
       $$('.page').forEach(p => p.classList.remove('active'));
       const el = document.getElementById(`${key}-page`);
       if (el) el.classList.add('active');
+      if (key === 'infoperhour') {
+        initInfoperhour();
+        if (infoperhourLoaded && currentView === 'constellation') Constellation.start();
+      } else {
+        Constellation.stop();
+      }
       setActiveNav(key === 'blog-post' ? '#blog' : `#${key}`);
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
@@ -1237,13 +2539,19 @@
       if (key === 'top' || key === 'main-content') return; // in-page anchors, not routes
       const allowed = ['about', 'projects', 'experience', 'infoperhour', 'blog', 'contact'];
       showPage(allowed.includes(key) ? key : 'about');
-      // Close mobile menu after navigation (added)
+      closeMobileMenu();
+    }
+
+    // Single source of truth for the menu's closed state, so nothing fights
+    // the .open class with an inline display value.
+    function closeMobileMenu() {
       const menu = document.getElementById('mobile-menu');
       const btn = document.getElementById('menu-toggle');
-      if (menu && btn && getComputedStyle(btn).display !== 'none') {
-        menu.style.display = 'none';
-        btn.setAttribute('aria-expanded', 'false');
-      }
+      if (!menu || !btn) return;
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+      btn.textContent = '☰';
     }
 
     // --- Renderers ---
@@ -1286,9 +2594,140 @@
         </li>
       `).join('');
     }
-    // Only fetch the 230-entry link list when Infoperhour is actually opened,
-    // and only once. Most visits never reach this page.
+    // Lazily fetch data/websites.json and build the Infoperhour Atlas.
     let infoperhourLoaded = false;
+
+    function loadSet(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (_) { return new Set(); }
+    }
+    function saveSet(key, set) {
+      try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch (_) { /* ignore */ }
+    }
+
+    let VISITED_URLS = loadSet(VISITED_KEY);
+    let SAVED_URLS = loadSet(SAVED_KEY);
+
+    function getClusterForCategory(cat) {
+      const found = MACRO_CLUSTERS.find(c => c.cats.includes(cat));
+      return found || MACRO_CLUSTERS[1]; // default to Systems & Code if unmapped
+    }
+
+    function classifyFormat(site) {
+      const hay = `${site.name} ${site.url} ${site.category}`.toLowerCase();
+      if (/(directory|webring|resources|picks|100|start\.me|awesome|glossary|survey|state-of|manifestos)/.test(hay)) return 'Directories';
+      if (/(archive|letter|book|\.pdf|history|folklore|literature|retro|classic|essay)/.test(hay) || ['Books', 'History', 'Literature'].includes(site.category)) return 'Archives & Books';
+      if (/(map|monitor|replay|visualizer|simulator|check|search|discover|explorer|tube|apps|browser|games|audio)/.test(hay) || ['Games', 'Maps', 'Simulation', 'Apps', 'Browser', 'Audio'].includes(site.category)) return 'Tools & Maps';
+      if (/(arxiv|research|\.edu|stanford|mit|berkeley|lab|physics|math|science|defense|space|semiconductor|hf\.co|huggingface)/.test(hay) || ['Research', 'Science', 'Mathematics', 'Space', 'Defense'].includes(site.category)) return 'Labs & Research';
+      return 'Essays & Blogs';
+    }
+
+    const STOP_CONCEPTS = new Set(['com', 'org', 'net', 'io', 'ai', 'dev', 'www', 'http', 'https', 'html', 'htm', 'pdf', 'php', 'asp', 'blog', 'the', 'and', 'for', 'with', 'from', 'into', 'your', 'about', 'page', 'pages', 'site', 'web', 'new', 'news', 'posts', 'post', 'articles', 'writing', 'notes', 'tech', 'technology', 'github', 'bearblog', 'bear', 'substack', 'medium', 'wordpress', 'blogspot', 'beehiiv', 'gitbook', 'posthaven', 'neocities', 'prose', 'archive', 'files', 'content', 'category', 'details', 'explore', 'discover', 'index', 'home', 'app', 'apps', 'docs', 'doc', '2007', '2008', '2021', '2024', '2025', '2026']);
+
+    function extractConcepts(site) {
+      const raw = `${site.name} ${site.url.replace(/^https?:\/\/(www\.)?/, '')} ${site.category}`
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter(t => t.length >= 3 && !STOP_CONCEPTS.has(t));
+      return Array.from(new Set(raw));
+    }
+
+    function getRootHost(domain) {
+      const parts = domain.split('.');
+      return parts.length >= 2 ? parts.slice(-2).join('.') : domain;
+    }
+
+    function buildSemanticBridges() {
+      const tokenOwners = new Map();
+      WEBSITES.forEach(s => {
+        s.concepts.forEach(tok => {
+          if (!tokenOwners.has(tok)) tokenOwners.set(tok, []);
+          tokenOwners.get(tok).push(s);
+        });
+      });
+
+      const edgeMap = new Map();
+      const addEdge = (a, b, reason, weight) => {
+        if (a.url === b.url) return;
+        const key = a.order < b.order ? `${a.order}-${b.order}` : `${b.order}-${a.order}`;
+        const prev = edgeMap.get(key);
+        if (prev) {
+          prev.weight += weight;
+          if (!prev.reasons.includes(reason)) prev.reasons.push(reason);
+        } else {
+          edgeMap.set(key, { a, b, weight, reasons: [reason], crossCluster: a.clusterId !== b.clusterId });
+        }
+      };
+
+      // Rare shared concepts (2..10 occurrences) create crisp, meaningful bridges
+      tokenOwners.forEach((owners, tok) => {
+        if (owners.length < 2 || owners.length > 10) return;
+        for (let i = 0; i < owners.length; i++) {
+          for (let j = i + 1; j < owners.length; j++) {
+            addEdge(owners[i], owners[j], tok, owners[i].clusterId !== owners[j].clusterId ? 2.2 : 1);
+          }
+        }
+      });
+
+      // Shared root domain or personal-site family ties (exclude generic platforms)
+      for (let i = 0; i < WEBSITES.length; i++) {
+        for (let j = i + 1; j < WEBSITES.length; j++) {
+          if (WEBSITES[i].rootHost === WEBSITES[j].rootHost && !/(github\.com|github\.io|substack\.com|medium\.com|bearblog\.dev|blogspot\.com|archive\.org|weebly\.com|gitbook\.io|beehiiv\.com)/.test(WEBSITES[i].rootHost)) {
+            addEdge(WEBSITES[i], WEBSITES[j], WEBSITES[i].rootHost, 4);
+          }
+        }
+      }
+
+      // Attach top neighbors per node & keep strongest cross-cluster bridges for drawing
+      const allEdges = Array.from(edgeMap.values()).sort((x, y) => y.weight - x.weight);
+      WEBSITES.forEach(s => { s.bridgeCount = 0; s.bridgeReasons = new Set(); });
+      allEdges.forEach(e => {
+        if (e.crossCluster) {
+          e.a.bridgeCount++;
+          e.b.bridgeCount++;
+        }
+        e.reasons.forEach(r => { e.a.bridgeReasons.add(r); e.b.bridgeReasons.add(r); });
+      });
+
+      SEMANTIC_BRIDGES = allEdges.filter(e => e.crossCluster).slice(0, 140);
+    }
+
+    function findNearestNeighbors(site, k = 5) {
+      const siteTokens = new Set(site.concepts);
+      return WEBSITES
+        .filter(other => other.url !== site.url)
+        .map(other => {
+          let score = 0;
+          const shared = [];
+          other.concepts.forEach(tok => {
+            if (siteTokens.has(tok)) {
+              score += 3.5;
+              shared.push(tok);
+            }
+          });
+          if (other.rootHost === site.rootHost && !/(github\.com|github\.io|substack\.com|medium\.com|bearblog\.dev|archive\.org|gitbook\.io)/.test(site.rootHost)) {
+            score += 6;
+            shared.unshift(site.rootHost);
+          }
+          if (other.category === site.category) score += 2.5;
+          if (other.clusterId === site.clusterId) score += 1.2;
+          if (other.format === site.format) score += 0.9;
+          return { site: other, score, shared: shared.slice(0, 3) };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, k);
+    }
+
+    function getCssVar(name, fallback = '#7db0ff') {
+      const page = $('#infoperhour-page');
+      if (!page) return fallback;
+      const val = getComputedStyle(page).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
     async function initInfoperhour() {
       if (infoperhourLoaded) return;
       infoperhourLoaded = true;
@@ -1300,45 +2739,130 @@
         const resp = await fetch('data/websites.json');
         if (!resp.ok) throw new Error('Failed to load websites');
         const data = await resp.json();
+        const totalRaw = data.websites.length;
+        const eraSize = Math.ceil(totalRaw / 5);
 
-        // Parse, precompute domain once, and sort (alphabetical).
         WEBSITES = data.websites
-          .map(s => {
+          .map((s, idx) => {
             let domain = '';
             try { domain = new URL(s.url).hostname.replace(/^www\./, ''); } catch (_) { /* invalid url */ }
-            // Precompute the lowercased haystack once so keystroke filtering
-            // is a single substring test per row.
-            return { ...s, domain, search: `${s.name} ${s.url}`.toLowerCase() };
+            const cluster = getClusterForCategory(s.category);
+            const format = classifyFormat(s);
+            const concepts = domain ? extractConcepts(s) : [];
+            const rootHost = domain ? getRootHost(domain) : '';
+            const era = Math.min(5, Math.floor(idx / eraSize) + 1);
+            return {
+              ...s,
+              domain,
+              rootHost,
+              order: idx + 1,
+              era,
+              isNew: idx >= totalRaw - NEW_TAIL_COUNT,
+              clusterId: cluster.id,
+              clusterLabel: cluster.label,
+              clusterColorVar: cluster.colorVar,
+              format,
+              concepts,
+              bridgeCount: 0,
+              search: `${s.name} ${s.url} ${s.category} ${cluster.label} ${format}`.toLowerCase()
+            };
           })
-          .filter(s => s.domain) // drop invalid urls up front
+          .filter(s => s.domain)
           .sort((a, b) => a.name.localeCompare(b.name));
+
+        buildSemanticBridges();
+        timelineCutoff = WEBSITES.length;
+        const slider = $('#timeline-slider');
+        if (slider) {
+          slider.max = String(WEBSITES.length);
+          slider.value = String(WEBSITES.length);
+          $('#timeline-readout').textContent = `All ${WEBSITES.length} entries`;
+        }
+
         FILTERED_SITES = [...WEBSITES];
 
-        // Extract categories
         CATEGORIES = new Set(['All']);
-        WEBSITES.forEach(s => {
-          if (s.category) CATEGORIES.add(s.category);
-        });
+        WEBSITES.forEach(s => { if (s.category) CATEGORIES.add(s.category); });
 
+        renderTelemetry();
+        renderClusterPills();
+        renderFormatPills();
         renderCategoryFilters();
-        renderWebsites(WEBSITES);
-        setupSearch();
+        renderFreshStrip();
+        renderCharts();
+        setupInfoperhourControls();
+        handleFilter();
 
         loader.style.display = 'none';
         grid.style.display = 'grid';
-
       } catch (err) {
         console.error(err);
-        loader.innerHTML = `Failed to load resources.<br><span class="small muted">${err.message}</span>`;
+        loader.innerHTML = `Failed to load resources.<br><span class="small muted">${esc(err.message)}</span>`;
       }
+    }
+
+    function renderTelemetry() {
+      const uniqueHosts = new Set(WEBSITES.map(s => s.domain)).size;
+      const latest = WEBSITES.reduce((acc, s) => (s.order > (acc?.order || 0) ? s : acc), null);
+      const exploredCount = WEBSITES.filter(s => VISITED_URLS.has(s.url)).length;
+      const pct = WEBSITES.length ? Math.round((exploredCount / WEBSITES.length) * 100) : 0;
+
+      $('#stat-total').textContent = String(WEBSITES.length);
+      $('#stat-topics').textContent = String(Math.max(0, CATEGORIES.size - 1));
+      $('#stat-hosts').textContent = String(uniqueHosts);
+      $('#stat-latest').textContent = latest ? latest.name : '—';
+      $('#stat-latest').title = latest ? `${latest.name} (#${latest.order})` : '';
+      $('#stat-explored').textContent = `${exploredCount} / ${WEBSITES.length} (${pct}%)`;
+      $('#explored-bar-fill').style.width = `${pct}%`;
+
+      const savedCount = WEBSITES.filter(s => SAVED_URLS.has(s.url)).length;
+      const savedEl = $('#saved-count');
+      if (savedEl) savedEl.textContent = String(savedCount);
+    }
+
+    function renderClusterPills() {
+      const wrap = $('#cluster-pills');
+      if (!wrap) return;
+      const counts = {};
+      WEBSITES.forEach(s => { counts[s.clusterId] = (counts[s.clusterId] || 0) + 1; });
+
+      wrap.innerHTML = [
+        `<button type="button" class="cluster-pill ${currentCluster === 'all' ? 'active' : ''}" data-cluster="all">All Clusters (${WEBSITES.length})</button>`,
+        ...MACRO_CLUSTERS.map(c =>
+          `<button type="button" class="cluster-pill ${currentCluster === c.id ? 'active' : ''}" data-cluster="${c.id}">`
+          + `<span class="cluster-dot" style="background:var(${c.colorVar})"></span>`
+          + `${esc(c.label)} (${counts[c.id] || 0})`
+          + `</button>`
+        )
+      ].join('');
+
+      $$('.cluster-pill', wrap).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.cluster;
+          currentCluster = (currentCluster === next && next !== 'all') ? 'all' : next;
+          if (currentCluster !== 'all' && currentCategory !== 'All') {
+            const catCluster = getClusterForCategory(currentCategory).id;
+            if (catCluster !== currentCluster) currentCategory = 'All';
+          }
+          renderClusterPills();
+          renderCategoryFilters();
+          handleFilter();
+        });
+      });
     }
 
     function renderCategoryFilters() {
       const container = $('#category-filters');
+      if (!container) return;
       container.innerHTML = '';
 
-      const sortedCats = Array.from(CATEGORIES).sort();
-      // Ensure 'All' is first
+      const pool = currentCluster === 'all'
+        ? WEBSITES
+        : WEBSITES.filter(s => s.clusterId === currentCluster);
+      const scopedCats = new Set(['All']);
+      pool.forEach(s => { if (s.category) scopedCats.add(s.category); });
+
+      const sortedCats = Array.from(scopedCats).sort();
       if (sortedCats.includes('All')) {
         sortedCats.splice(sortedCats.indexOf('All'), 1);
         sortedCats.unshift('All');
@@ -1346,67 +2870,1271 @@
 
       sortedCats.forEach(cat => {
         const btn = document.createElement('button');
-        btn.className = `category-btn ${cat === 'All' ? 'active' : ''}`;
+        btn.type = 'button';
+        btn.className = `category-btn ${cat === currentCategory ? 'active' : ''}`;
         btn.textContent = cat;
         btn.onclick = () => filterByCategory(cat);
         container.appendChild(btn);
       });
+
+      syncCategoryRail();
+    }
+
+    /* On phones the rail is clamped to a few lines; show the toggle only when
+       there is actually something hidden below the fold. */
+    function syncCategoryRail() {
+      const rail = $('#category-filters');
+      const wrap = $('#category-rail-wrap');
+      const more = $('#category-more');
+      if (!rail || !wrap || !more) return;
+
+      const clamped = window.matchMedia('(max-width: 560px)').matches;
+      if (!clamped) {
+        more.hidden = true;
+        rail.classList.remove('expanded');
+        wrap.classList.remove('is-expanded');
+        return;
+      }
+
+      const expanded = rail.classList.contains('expanded');
+      // Measure against the clamp height, not the expanded one.
+      const overflows = expanded || rail.scrollHeight > rail.clientHeight + 2;
+      more.hidden = !overflows;
+      wrap.classList.toggle('is-expanded', expanded || !overflows);
+    }
+
+    function toggleCategoryRail() {
+      const rail = $('#category-filters');
+      const more = $('#category-more');
+      if (!rail || !more) return;
+      const next = !rail.classList.contains('expanded');
+      rail.classList.toggle('expanded', next);
+      more.setAttribute('aria-expanded', String(next));
+      more.textContent = next ? 'Fewer topics ▴' : 'All topics ▾';
+      syncCategoryRail();
     }
 
     function filterByCategory(cat) {
-      currentCategory = cat;
-      // Update UI
-      $$('.category-btn').forEach(b => b.classList.toggle('active', b.textContent === cat));
-
-      // Re-run filter logic (combining search + category)
+      currentCategory = (currentCategory === cat && cat !== 'All') ? 'All' : cat;
+      $$('#category-filters .category-btn').forEach(b => b.classList.toggle('active', b.textContent === currentCategory));
       handleFilter();
     }
 
-    function setupSearch() {
-      const input = $('#site-search');
-      if (!input) return;
+    function renderFreshStrip() {
+      const strip = $('#fresh-strip');
+      if (!strip) return;
+      const latestFive = [...WEBSITES].sort((a, b) => b.order - a.order).slice(0, 5);
+      strip.innerHTML = `<span class="telemetry-label" style="margin-right:.2rem;">Latest:</span>`
+        + latestFive.map(s =>
+          `<a class="fresh-pill" href="${esc(s.url)}" target="_blank" rel="noopener" data-url="${esc(s.url)}" title="${esc(s.name)} (${esc(s.category)})">${esc(s.name)} ↗</a>`
+        ).join('');
+      $$('.fresh-pill', strip).forEach(a => a.addEventListener('click', () => markVisited(a.dataset.url)));
+    }
 
-      // Debounce: typing fires input per keystroke, but re-rendering 230+ rows
-      // on every one is wasted work. One frame of delay is imperceptible.
-      let timer = 0;
-      input.addEventListener('input', (e) => {
-        const value = e.target.value;
-        clearTimeout(timer);
-        timer = setTimeout(() => handleFilter(value), 120);
+    function renderFormatPills() {
+      const wrap = $('#format-pills');
+      if (!wrap) return;
+      const counts = {};
+      WEBSITES.forEach(s => { counts[s.format] = (counts[s.format] || 0) + 1; });
+
+      wrap.innerHTML = `<span class="telemetry-label" style="align-self:center;margin-right:.2rem;">Format:</span>`
+        + FORMAT_TYPES.map(fmt =>
+          `<button type="button" class="format-pill ${currentFormat === fmt ? 'active' : ''}" data-fmt="${esc(fmt)}">${esc(fmt)} (${counts[fmt] || 0})</button>`
+        ).join('');
+
+      $$('.format-pill', wrap).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fmt = btn.dataset.fmt;
+          currentFormat = currentFormat === fmt ? 'all' : fmt;
+          renderFormatPills();
+          handleFilter();
+        });
       });
     }
 
-    function handleFilter(query = $('#site-search').value) {
+    function renderCharts() {
+      renderClusterRibbon();
+      renderTreemap();
+      renderRadarChart();
+      renderEraStream();
+    }
+
+    function renderClusterRibbon() {
+      const svg = $('#cluster-ribbon-svg');
+      if (!svg) return;
+      const total = WEBSITES.length || 1;
+      const counts = {};
+      WEBSITES.forEach(s => { counts[s.clusterId] = (counts[s.clusterId] || 0) + 1; });
+
+      let x = 0;
+      const W = 560;
+      const parts = [];
+      MACRO_CLUSTERS.forEach(c => {
+        const n = counts[c.id] || 0;
+        if (!n) return;
+        const w = (n / total) * W;
+        const pct = Math.round((n / total) * 100);
+        const active = currentCluster === 'all' || currentCluster === c.id;
+        parts.push(
+          `<g class="ribbon-seg" data-cluster="${c.id}" opacity="${active ? '1' : '0.32'}">`
+          + `<title>${esc(c.label)}: ${n} sites (${pct}%)</title>`
+          + `<rect x="${x.toFixed(1)}" y="4" width="${Math.max(2, w - 1.5).toFixed(1)}" height="18" rx="3" fill="var(${c.colorVar})"></rect>`
+          + (w > 46 ? `<text x="${(x + w / 2).toFixed(1)}" y="16.5" text-anchor="middle" fill="#fff" font-family="var(--font-apparatus)" font-size="9.5" font-weight="700">${pct}%</text>` : '')
+          + `</g>`
+        );
+        x += w;
+      });
+      svg.innerHTML = parts.join('') + `<text x="0" y="34" font-family="var(--font-apparatus)" font-size="9.5" fill="var(--muted)">Macro-Cluster Share — click any segment or treemap tile to focus</text>`;
+
+      $$('.ribbon-seg', svg).forEach(seg => {
+        seg.addEventListener('click', () => {
+          const cid = seg.dataset.cluster;
+          currentCluster = currentCluster === cid ? 'all' : cid;
+          currentCategory = 'All';
+          renderClusterPills();
+          renderCategoryFilters();
+          handleFilter();
+        });
+      });
+    }
+
+    // Binary slice-and-dice proportional Treemap Mosaic
+    function layoutTreemap(items, x, y, w, h, out) {
+      if (!items.length || w <= 1 || h <= 1) return;
+      if (items.length === 1) {
+        out.push({ ...items[0], x, y, w, h });
+        return;
+      }
+      const total = items.reduce((s, it) => s + it.value, 0) || 1;
+      let acc = 0;
+      let split = 0;
+      for (let i = 0; i < items.length - 1; i++) {
+        acc += items[i].value;
+        split = i + 1;
+        if (acc >= total * 0.45) break;
+      }
+      const left = items.slice(0, split);
+      const right = items.slice(split);
+      const ratio = left.reduce((s, it) => s + it.value, 0) / total;
+
+      if (w >= h) {
+        const lw = w * ratio;
+        layoutTreemap(left, x, y, lw, h, out);
+        layoutTreemap(right, x + lw, y, w - lw, h, out);
+      } else {
+        const lh = h * ratio;
+        layoutTreemap(left, x, y, w, lh, out);
+        layoutTreemap(right, x, y + lh, w, h - lh, out);
+      }
+    }
+
+    function renderTreemap() {
+      const svg = $('#treemap-svg');
+      if (!svg) return;
+      const pool = currentCluster === 'all'
+        ? WEBSITES
+        : WEBSITES.filter(s => s.clusterId === currentCluster);
+
+      const counts = new Map();
+      pool.forEach(s => {
+        if (!s.category) return;
+        counts.set(s.category, (counts.get(s.category) || 0) + 1);
+      });
+
+      const sorted = Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 14)
+        .map(([cat, value]) => ({ cat, value }));
+
+      const sub = $('#topic-chart-sub');
+      if (sub) {
+        const cl = MACRO_CLUSTERS.find(c => c.id === currentCluster);
+        sub.textContent = cl ? `${cl.label} (${counts.size} topics)` : `Top ${sorted.length} of ${counts.size} topics`;
+      }
+
+      const rects = [];
+      layoutTreemap(sorted, 0, 2, 560, 220, rects);
+      const poolTotal = pool.length || 1;
+
+      svg.innerHTML = rects.map(r => {
+        const cl = getClusterForCategory(r.cat);
+        const isActive = currentCategory === r.cat;
+        const pct = Math.round((r.value / poolTotal) * 100);
+        const showLabel = r.w > 56 && r.h > 26;
+        const showSub = r.w > 72 && r.h > 40;
+        const fontSize = r.w > 120 && r.h > 60 ? 11.5 : 9.5;
+        return `<g class="treemap-tile ${isActive ? 'active' : ''}" data-cat="${esc(r.cat)}">`
+          + `<title>${esc(r.cat)}: ${r.value} sources (${pct}%)</title>`
+          + `<rect x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${Math.max(1, r.w).toFixed(1)}" height="${Math.max(1, r.h).toFixed(1)}" rx="3" fill="${isActive ? 'var(--link)' : `var(${cl.colorVar})`}" opacity="${currentCategory === 'All' || isActive ? '0.9' : '0.45'}"></rect>`
+          + (showLabel ? `<text x="${(r.x + 7).toFixed(1)}" y="${(r.y + 16).toFixed(1)}" font-size="${fontSize}" font-weight="700">${esc(r.cat.length > Math.floor(r.w / 7) ? r.cat.slice(0, Math.max(4, Math.floor(r.w / 7) - 1)) + '…' : r.cat)}</text>` : '')
+          + (showSub ? `<text x="${(r.x + 7).toFixed(1)}" y="${(r.y + 30).toFixed(1)}" font-size="9" opacity="0.9">${r.value} · ${pct}%</text>` : '')
+          + `</g>`;
+      }).join('');
+
+      $$('.treemap-tile', svg).forEach(tile => {
+        tile.addEventListener('click', () => filterByCategory(tile.dataset.cat));
+      });
+    }
+
+    // 6-Axis Curiosity Radar: All-Time Volume vs Last 45 Entries Momentum
+    function renderRadarChart() {
+      const svg = $('#radar-chart-svg');
+      if (!svg) return;
+      const cx = 210, cy = 88, radius = 64;
+      const axes = MACRO_CLUSTERS;
+      const n = axes.length;
+
+      const sortedByOrder = [...WEBSITES].sort((a, b) => a.order - b.order);
+      const recentSlice = sortedByOrder.slice(-45);
+
+      const allCounts = {};
+      const recCounts = {};
+      axes.forEach(a => { allCounts[a.id] = 0; recCounts[a.id] = 0; });
+      WEBSITES.forEach(s => { allCounts[s.clusterId] = (allCounts[s.clusterId] || 0) + 1; });
+      recentSlice.forEach(s => { recCounts[s.clusterId] = (recCounts[s.clusterId] || 0) + 1; });
+
+      const allShares = axes.map(a => allCounts[a.id] / (WEBSITES.length || 1));
+      const recShares = axes.map(a => recCounts[a.id] / (recentSlice.length || 1));
+      const maxShare = Math.max(0.15, ...allShares, ...recShares);
+
+      const pt = (idx, frac) => {
+        const angle = (idx / n) * Math.PI * 2 - Math.PI / 2;
+        return [cx + Math.cos(angle) * radius * frac, cy + Math.sin(angle) * radius * frac];
+      };
+
+      const rings = [0.33, 0.66, 1].map(f => {
+        const pts = axes.map((_, i) => pt(i, f).map(v => v.toFixed(1)).join(',')).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="var(--rule)" stroke-width="1"></polygon>`;
+      }).join('');
+
+      const spokes = axes.map((a, i) => {
+        const [x2, y2] = pt(i, 1);
+        const [lx, ly] = pt(i, 1.24);
+        const anchor = Math.abs(lx - cx) < 12 ? 'middle' : (lx > cx ? 'start' : 'end');
+        const diff = Math.round((recShares[i] - allShares[i]) * 100);
+        const deltaStr = diff > 1 ? ` (+${diff}%)` : (diff < -1 ? ` (${diff}%)` : '');
+        return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--rule)" stroke-width="1"></line>`
+          + `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="${anchor}" font-family="var(--font-apparatus)" font-size="9" fill="${diff > 2 ? 'var(--link)' : 'var(--ink)'}">${esc(a.short)}${esc(deltaStr)}</text>`;
+      }).join('');
+
+      const poly = (shares) => shares.map((s, i) => pt(i, s / maxShare).map(v => v.toFixed(1)).join(',')).join(' ');
+
+      svg.innerHTML = rings + spokes
+        + `<polygon points="${poly(allShares)}" fill="var(--ink)" fill-opacity="0.12" stroke="var(--ink)" stroke-opacity="0.45" stroke-width="1.2"></polygon>`
+        + `<polygon points="${poly(recShares)}" fill="var(--link)" fill-opacity="0.18" stroke="var(--link)" stroke-width="2" stroke-dasharray="4 2"></polygon>`
+        + axes.map((a, i) => {
+          const [px, py] = pt(i, recShares[i] / maxShare);
+          return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3" fill="var(${a.colorVar})"><title>${esc(a.label)}: All-time ${Math.round(allShares[i] * 100)}% vs Recent ${Math.round(recShares[i] * 100)}%</title></circle>`;
+        }).join('');
+    }
+
+    // 5-Era Chronological Curiosity Drift (Stacked Area Stream)
+    function renderEraStream() {
+      const svg = $('#era-stream-svg');
+      if (!svg) return;
+      const eras = [1, 2, 3, 4, 5];
+      const W = 420, H = 56, padL = 6, padR = 6;
+      const colW = (W - padL - padR) / eras.length;
+
+      // Build normalized stacked counts per era
+      const matrix = eras.map(era => {
+        const slice = WEBSITES.filter(s => s.era === era);
+        const total = slice.length || 1;
+        let y0 = 0;
+        const segs = MACRO_CLUSTERS.map(c => {
+          const cnt = slice.filter(s => s.clusterId === c.id).length;
+          const pct = cnt / total;
+          const out = { cluster: c, cnt, pct, y0, y1: y0 + pct };
+          y0 += pct;
+          return out;
+        });
+        return { era, total: slice.length, segs };
+      });
+
+      const bands = matrix.map((m, idx) => {
+        const x = padL + idx * colW;
+        const active = currentEra === 0 || currentEra === m.era;
+        const rects = m.segs.map(seg => {
+          const y = seg.y0 * (H - 8) + 2;
+          const h = Math.max(0, (seg.y1 - seg.y0) * (H - 8));
+          return `<rect x="${(x + 2).toFixed(1)}" y="${y.toFixed(1)}" width="${(colW - 4).toFixed(1)}" height="${h.toFixed(1)}" fill="var(${seg.cluster.colorVar})" opacity="${active ? '0.88' : '0.28'}"><title>Era ${m.era} • ${esc(seg.cluster.label)}: ${seg.cnt}/${m.total} (${Math.round(seg.pct * 100)}%)</title></rect>`;
+        }).join('');
+        const label = idx === 0 ? 'Era 1 (Earliest)' : (idx === 4 ? 'Era 5 (Latest)' : `Era ${m.era}`);
+        return `<g class="era-band" data-era="${m.era}">${rects}<text x="${(x + colW / 2).toFixed(1)}" y="71" text-anchor="middle" font-family="var(--font-apparatus)" font-size="8.5" fill="${currentEra === m.era ? 'var(--link)' : 'var(--muted)'}" font-weight="${currentEra === m.era ? '700' : '400'}">${label}</text></g>`;
+      }).join('');
+
+      svg.innerHTML = bands;
+      $$('.era-band', svg).forEach(g => {
+        g.addEventListener('click', () => {
+          const era = Number(g.dataset.era);
+          currentEra = currentEra === era ? 0 : era;
+          handleFilter();
+        });
+      });
+    }
+
+    function setupInfoperhourControls() {
+      const input = $('#site-search');
+      const searchBox = $('#search-container');
+      const clearBtn = $('#search-clear');
+
+      if (input) {
+        let timer = 0;
+        input.addEventListener('input', (e) => {
+          const value = e.target.value;
+          searchBox.classList.toggle('has-query', value.trim().length > 0);
+          clearTimeout(timer);
+          timer = setTimeout(() => handleFilter(value), 100);
+        });
+      }
+
+      if (clearBtn && input) {
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          searchBox.classList.remove('has-query');
+          handleFilter('');
+          input.focus();
+        });
+      }
+
+      $$('.segmented button[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentView = btn.dataset.view;
+          $$('.segmented button[data-view]').forEach(b => b.classList.toggle('active', b === btn));
+          renderCurrentView();
+        });
+      });
+
+      $$('#universe-lens-tabs button[data-lens]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLens = btn.dataset.lens;
+          $$('#universe-lens-tabs button[data-lens]').forEach(b => b.classList.toggle('active', b === btn));
+          Constellation.setLens(currentLens);
+        });
+      });
+
+      const sortSel = $('#sort-select');
+      if (sortSel) {
+        sortSel.addEventListener('change', () => {
+          currentSort = sortSel.value;
+          handleFilter();
+        });
+      }
+
+      $$('#status-pills .cluster-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentStatus = btn.dataset.status;
+          $$('#status-pills .cluster-pill').forEach(b => b.classList.toggle('active', b === btn));
+          handleFilter();
+        });
+      });
+
+      const categoryMore = $('#category-more');
+      if (categoryMore) categoryMore.addEventListener('click', toggleCategoryRail);
+
+      // Re-evaluate the clamped keyword rail when the viewport changes
+      let railResizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(railResizeTimer);
+        railResizeTimer = setTimeout(syncCategoryRail, 150);
+      });
+
+      const surpriseBtn = $('#surprise-btn');
+      if (surpriseBtn) surpriseBtn.addEventListener('click', pickRandomSpotlight);
+
+      const trioBtn = $('#trio-btn');
+      if (trioBtn) trioBtn.addEventListener('click', generateReadingTrio);
+
+      const toggleGraphsBtn = $('#toggle-graphs-btn');
+      const atlasDeck = $('#atlas-deck');
+      if (toggleGraphsBtn && atlasDeck) {
+        toggleGraphsBtn.addEventListener('click', () => {
+          const collapsed = atlasDeck.classList.toggle('is-collapsed');
+          toggleGraphsBtn.classList.toggle('active', !collapsed);
+          toggleGraphsBtn.setAttribute('aria-expanded', String(!collapsed));
+        });
+      }
+
+      const exportBtn = $('#export-saved-btn');
+      if (exportBtn) exportBtn.addEventListener('click', exportSavedMarkdown);
+
+      const reheatBtn = $('#constellation-reheat');
+      if (reheatBtn) reheatBtn.addEventListener('click', () => Constellation.reheat());
+
+      const fitBtn = $('#constellation-fit');
+      if (fitBtn) fitBtn.addEventListener('click', () => Constellation.resetCamera());
+
+      const slider = $('#timeline-slider');
+      if (slider) {
+        slider.addEventListener('input', () => {
+          timelineCutoff = Number(slider.value);
+          $('#timeline-readout').textContent = timelineCutoff >= WEBSITES.length
+            ? `All ${WEBSITES.length} entries`
+            : `Up to Entry #${timelineCutoff} of ${WEBSITES.length}`;
+          Constellation.drawOnce();
+        });
+      }
+
+      let playTimer = 0;
+      const playBtn = $('#timeline-play-btn');
+      if (playBtn && slider) {
+        playBtn.addEventListener('click', () => {
+          if (playTimer) {
+            clearInterval(playTimer);
+            playTimer = 0;
+            playBtn.textContent = '▶ Replay Growth';
+            return;
+          }
+          timelineCutoff = 5;
+          slider.value = '5';
+          playBtn.textContent = '⏸ Pause';
+          playTimer = setInterval(() => {
+            timelineCutoff = Math.min(WEBSITES.length, timelineCutoff + 4);
+            slider.value = String(timelineCutoff);
+            $('#timeline-readout').textContent = timelineCutoff >= WEBSITES.length
+              ? `All ${WEBSITES.length} entries`
+              : `Up to Entry #${timelineCutoff} of ${WEBSITES.length}`;
+            Constellation.drawOnce();
+            if (timelineCutoff >= WEBSITES.length) {
+              clearInterval(playTimer);
+              playTimer = 0;
+              playBtn.textContent = '▶ Replay Growth';
+            }
+          }, 60);
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const page = $('#infoperhour-page');
+        if (!page || !page.classList.contains('active')) return;
+        const inInput = document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'SELECT');
+
+        if (e.key === '/' && !inInput) {
+          e.preventDefault();
+          input && input.focus();
+        } else if ((e.key === 'r' || e.key === 'R') && !inInput && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault();
+          pickRandomSpotlight();
+        } else if (e.key === 'Escape') {
+          if (spotlightSite) closeSpotlight();
+          else if ($('#trio-panel') && $('#trio-panel').classList.contains('open')) $('#trio-panel').classList.remove('open');
+          else if (input && input.value) {
+            input.value = '';
+            searchBox.classList.remove('has-query');
+            handleFilter('');
+          }
+        }
+      });
+    }
+
+    function markVisited(url) {
+      if (!url) return;
+      VISITED_URLS.add(url);
+      saveSet(VISITED_KEY, VISITED_URLS);
+      renderTelemetry();
+      if (spotlightSite && spotlightSite.url === url) renderSpotlight(spotlightSite);
+      if (currentView === 'index') renderWebsites(FILTERED_SITES);
+      else if (currentView === 'clusters') renderClusterGroups(FILTERED_SITES);
+    }
+
+    function toggleSaved(url) {
+      if (!url) return;
+      if (SAVED_URLS.has(url)) SAVED_URLS.delete(url);
+      else SAVED_URLS.add(url);
+      saveSet(SAVED_KEY, SAVED_URLS);
+      renderTelemetry();
+      if (spotlightSite && spotlightSite.url === url) renderSpotlight(spotlightSite);
+      handleFilter();
+    }
+
+    function pickRandomSpotlight() {
+      const pool = FILTERED_SITES.length ? FILTERED_SITES : WEBSITES;
+      if (!pool.length) return;
+      let candidate = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && spotlightSite && candidate.url === spotlightSite.url) {
+        candidate = pool[(pool.indexOf(candidate) + 1) % pool.length];
+      }
+      renderSpotlight(candidate);
+    }
+
+    function generateReadingTrio() {
+      const panel = $('#trio-panel');
+      if (!panel || !WEBSITES.length) return;
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+      const essays = WEBSITES.filter(s => s.clusterId === 'write' || s.format === 'Essays & Blogs');
+      const frontier = WEBSITES.filter(s => ['ai', 'sys', 'sci'].includes(s.clusterId));
+      const wildcards = WEBSITES.filter(s => ['design', 'mkt'].includes(s.clusterId) || ['Tools & Maps', 'Archives & Books'].includes(s.format));
+
+      const s1 = pick(essays.length ? essays : WEBSITES);
+      const s2 = pick(frontier.filter(s => s.url !== s1.url).length ? frontier.filter(s => s.url !== s1.url) : WEBSITES);
+      const s3 = pick(wildcards.filter(s => s.url !== s1.url && s.url !== s2.url).length ? wildcards.filter(s => s.url !== s1.url && s.url !== s2.url) : WEBSITES);
+
+      const slots = [
+        { role: '01 · Perspective & Essay', site: s1 },
+        { role: '02 · Technical Frontier', site: s2 },
+        { role: '03 · Craft, Tool or Archive', site: s3 }
+      ];
+
+      panel.classList.add('open');
+      panel.innerHTML = `
+        <div class="atlas-card-head">
+          <span class="atlas-card-title">⚡ Cross-Pollinate Reading Trio</span>
+          <div style="display:flex;gap:.4rem;">
+            <button type="button" class="app-btn" id="trio-reroll">↻ Remix Trio</button>
+            <button type="button" class="app-btn" id="trio-close" aria-label="Close reading trio">×</button>
+          </div>
+        </div>
+        <div class="trio-grid">
+          ${slots.map(sl => `
+            <div class="trio-item">
+              <span class="trio-item-role">${esc(sl.role)}</span>
+              <a class="trio-item-title" href="${esc(sl.site.url)}" target="_blank" rel="noopener" data-trio-url="${esc(sl.site.url)}">${esc(sl.site.name)} ↗</a>
+              <span class="trio-item-meta">${esc(sl.site.domain)} · ${esc(sl.site.category)}</span>
+              <div style="margin-top:.2rem;display:flex;gap:.35rem;">
+                <button type="button" class="app-btn" data-inspect="${esc(sl.site.url)}">Inspect Neighbors</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      $('#trio-reroll').addEventListener('click', generateReadingTrio);
+      $('#trio-close').addEventListener('click', () => panel.classList.remove('open'));
+      $$('[data-trio-url]', panel).forEach(a => a.addEventListener('click', () => markVisited(a.dataset.trioUrl)));
+      $$('[data-inspect]', panel).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = WEBSITES.find(w => w.url === btn.dataset.inspect);
+          if (found) renderSpotlight(found);
+        });
+      });
+    }
+
+    function renderSpotlight(site) {
+      const box = $('#spotlight-card');
+      if (!box || !site) return;
+      spotlightSite = site;
+      const isSaved = SAVED_URLS.has(site.url);
+      const isVisited = VISITED_URLS.has(site.url);
+      const neighbors = findNearestNeighbors(site, 5);
+
+      box.classList.add('open');
+      box.innerHTML = `
+        <div class="spotlight-top">
+          <span class="spotlight-kicker">Spotlight · Entry #${site.order} of ${WEBSITES.length}${site.isNew ? ' · Fresh Addition' : ''} · ${site.bridgeCount} Cross-Cluster Bridges</span>
+          <span class="spotlight-meta">${esc(site.clusterLabel)} / ${esc(site.category)} · ${esc(site.format)}</span>
+        </div>
+        <div class="spotlight-main">
+          <div class="spotlight-identity">
+            <img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(site.domain)}&sz=32" alt="" width="22" height="22">
+            <div>
+              <div class="spotlight-title">${esc(site.name)}</div>
+              <div class="spotlight-meta">${esc(site.domain)}${isVisited ? ' · ✓ Explored' : ''}</div>
+            </div>
+          </div>
+          <div class="spotlight-actions">
+            <a class="app-btn active" href="${esc(site.url)}" target="_blank" rel="noopener" id="spotlight-visit">Open Site ↗</a>
+            <button type="button" class="app-btn ${isSaved ? 'active' : ''}" id="spotlight-star">${isSaved ? '★ Saved' : '☆ Save'}</button>
+            <button type="button" class="app-btn" id="spotlight-next">🎲 Another</button>
+            <button type="button" class="app-btn" id="spotlight-close" aria-label="Close spotlight">×</button>
+          </div>
+        </div>
+        <div class="neighbors-strip">
+          <span class="telemetry-label" style="margin-right:.2rem;">Nearest Thinkers:</span>
+          ${neighbors.map(n =>
+            `<button type="button" class="neighbor-btn" data-neighbor="${esc(n.site.url)}" title="${esc(n.site.category)}${n.shared.length ? ' • via: ' + n.shared.join(', ') : ''}">`
+            + `<span class="cluster-dot" style="background:var(${n.site.clusterColorVar})"></span>`
+            + `${esc(n.site.name)}`
+            + `</button>`
+          ).join('')}
+        </div>
+      `;
+      $('#spotlight-visit').addEventListener('click', () => markVisited(site.url));
+      $('#spotlight-star').addEventListener('click', () => toggleSaved(site.url));
+      $('#spotlight-next').addEventListener('click', pickRandomSpotlight);
+      $('#spotlight-close').addEventListener('click', closeSpotlight);
+      $$('[data-neighbor]', box).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = WEBSITES.find(w => w.url === btn.dataset.neighbor);
+          if (next) renderSpotlight(next);
+        });
+      });
+    }
+
+    function closeSpotlight() {
+      spotlightSite = null;
+      const box = $('#spotlight-card');
+      if (box) box.classList.remove('open');
+    }
+
+    function exportSavedMarkdown() {
+      const saved = WEBSITES.filter(s => SAVED_URLS.has(s.url));
+      const list = saved.length ? saved : FILTERED_SITES;
+      const title = saved.length ? '# Infoperhour — Saved Bookmarks' : '# Infoperhour — Filtered Reading List';
+      const md = [
+        title,
+        `Exported ${new Date().toISOString().slice(0, 10)} (${list.length} sites)`,
+        '',
+        ...list.map(s => `- [${s.name}](${s.url}) — *${s.category}* · ${s.format} (\`${s.domain}\`)`)
+      ].join('\n');
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = saved.length ? 'infoperhour-bookmarks.md' : 'infoperhour-list.md';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function renderActiveFilters() {
+      const wrap = $('#active-filters');
+      const summary = $('#match-summary');
+      const chips = $('#filter-chips');
+      if (!wrap || !summary || !chips) return;
+
+      const active = [];
+      if (currentCluster !== 'all') {
+        const cl = MACRO_CLUSTERS.find(c => c.id === currentCluster);
+        active.push({ label: `Cluster: ${cl ? cl.label : currentCluster}`, clear: () => { currentCluster = 'all'; renderClusterPills(); renderCategoryFilters(); } });
+      }
+      if (currentCategory !== 'All') {
+        active.push({ label: `Topic: ${currentCategory}`, clear: () => { currentCategory = 'All'; renderCategoryFilters(); } });
+      }
+      if (currentFormat !== 'all') {
+        active.push({ label: `Format: ${currentFormat}`, clear: () => { currentFormat = 'all'; renderFormatPills(); } });
+      }
+      if (currentEra > 0) {
+        active.push({ label: `Era ${currentEra} of 5`, clear: () => { currentEra = 0; } });
+      }
+      if (currentStatus !== 'all') {
+        active.push({ label: `View: ${currentStatus}`, clear: () => { currentStatus = 'all'; $$('#status-pills .cluster-pill').forEach(b => b.classList.toggle('active', b.dataset.status === 'all')); } });
+      }
+
+      const q = ($('#site-search') && $('#site-search').value.trim()) || '';
+      const hasAny = active.length > 0 || q.length > 0;
+      wrap.classList.toggle('visible', hasAny || FILTERED_SITES.length !== WEBSITES.length);
+      summary.textContent = `Showing ${FILTERED_SITES.length} of ${WEBSITES.length}`;
+
+      chips.innerHTML = active.map((a, i) =>
+        `<button type="button" class="filter-chip" data-chip="${i}">${esc(a.label)} ×</button>`
+      ).join('') + (active.length > 1 ? `<button type="button" class="filter-chip" data-chip="reset">Reset all</button>` : '');
+
+      $$('.filter-chip', chips).forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.chip === 'reset') active.forEach(a => a.clear());
+          else {
+            const idx = Number(btn.dataset.chip);
+            if (active[idx]) active[idx].clear();
+          }
+          handleFilter();
+        });
+      });
+    }
+
+    function handleFilter(query = ($('#site-search') ? $('#site-search').value : '')) {
       const q = query.trim().toLowerCase();
 
-      // search/domain fields are pre-lowercased once at load, so filtering is
-      // a plain substring scan rather than 2 × toLowerCase() per row per key.
-      FILTERED_SITES = WEBSITES.filter(site =>
-        (currentCategory === 'All' || site.category === currentCategory) &&
-        (!q || site.search.includes(q))
-      );
+      FILTERED_SITES = WEBSITES.filter(site => {
+        if (currentCluster !== 'all' && site.clusterId !== currentCluster) return false;
+        if (currentCategory !== 'All' && site.category !== currentCategory) return false;
+        if (currentFormat !== 'all' && site.format !== currentFormat) return false;
+        if (currentEra > 0 && site.era !== currentEra) return false;
+        if (currentStatus === 'new' && !site.isNew) return false;
+        if (currentStatus === 'saved' && !SAVED_URLS.has(site.url)) return false;
+        if (currentStatus === 'unexplored' && VISITED_URLS.has(site.url)) return false;
+        if (q && !site.search.includes(q)) return false;
+        return true;
+      });
 
-      renderWebsites(FILTERED_SITES);
+      if (currentSort === 'newest') {
+        FILTERED_SITES.sort((a, b) => b.order - a.order);
+      } else if (currentSort === 'saved') {
+        FILTERED_SITES.sort((a, b) => (SAVED_URLS.has(b.url) - SAVED_URLS.has(a.url)) || a.name.localeCompare(b.name));
+      } else if (currentSort === 'unexplored') {
+        FILTERED_SITES.sort((a, b) => (VISITED_URLS.has(a.url) - VISITED_URLS.has(b.url)) || a.name.localeCompare(b.name));
+      } else {
+        FILTERED_SITES.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      renderCharts();
+      renderActiveFilters();
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const grid = $('#website-grid');
+      const groups = $('#cluster-groups');
+      const graphPanel = $('#constellation-panel');
+
+      grid.style.display = currentView === 'index' ? 'grid' : 'none';
+      groups.classList.toggle('active', currentView === 'clusters');
+      graphPanel.classList.toggle('active', currentView === 'constellation');
+
+      if (currentView === 'index') {
+        Constellation.stop();
+        renderWebsites(FILTERED_SITES);
+      } else if (currentView === 'clusters') {
+        Constellation.stop();
+        renderClusterGroups(FILTERED_SITES);
+      } else {
+        Constellation.start();
+      }
+    }
+
+    function buildRowHtml(site) {
+      const isVisited = VISITED_URLS.has(site.url);
+      const isSaved = SAVED_URLS.has(site.url);
+      return `<a class="website-tile ${isVisited ? 'is-visited' : ''}" href="${esc(site.url)}" target="_blank" rel="noopener" data-url="${esc(site.url)}">`
+        + `<span class="cluster-dot" style="background:var(${site.clusterColorVar})" title="${esc(site.clusterLabel)}"></span>`
+        + `<img class="website-icon" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(site.domain)}&sz=32" alt="" width="16" height="16" loading="lazy" decoding="async">`
+        + `<span class="website-name-wrap"><span class="website-name">${esc(site.name)}</span>${site.isNew ? '<span class="badge-new">new</span>' : ''}${isVisited ? '<span class="badge-visited" title="Explored">✓</span>' : ''}</span>`
+        + `<span class="website-url">${esc(site.domain)}</span>`
+        + `<span class="website-category">${esc(site.category || '')}</span>`
+        + `<button type="button" class="star-btn ${isSaved ? 'starred' : ''}" data-star="${esc(site.url)}" aria-label="${isSaved ? 'Remove bookmark' : 'Save bookmark'}" title="${isSaved ? 'Saved' : 'Save bookmark'}">${isSaved ? '★' : '☆'}</button>`
+        + `</a>`;
+    }
+
+    function bindRowInteractions(rootEl) {
+      $$('.website-tile', rootEl).forEach(tile => {
+        tile.addEventListener('click', (e) => {
+          if (e.target.closest('.star-btn')) return;
+          markVisited(tile.dataset.url);
+        });
+      });
+      $$('.star-btn', rootEl).forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleSaved(btn.dataset.star);
+        });
+      });
     }
 
     function renderWebsites(list) {
       const grid = $('#website-grid');
+      if (!list.length) {
+        grid.innerHTML = '<p class="muted" style="padding:1.5rem .35rem">No websites found matching your current filters.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(buildRowHtml).join('');
+      bindRowInteractions(grid);
+    }
 
-      if (list.length === 0) {
-        grid.innerHTML = '<p class="muted" style="padding:1.5rem .35rem">No websites found matching your criteria.</p>';
+    function renderClusterGroups(list) {
+      const wrap = $('#cluster-groups');
+      if (!list.length) {
+        wrap.innerHTML = '<p class="muted" style="padding:1.5rem .35rem">No websites found matching your current filters.</p>';
         return;
       }
 
-      // One string build + one parse beats 230 createElement/appendChild
-      // cycles. Native loading="lazy" handles deferring the favicon requests,
-      // and content-visibility (set in CSS) skips layout for offscreen rows.
-      grid.innerHTML = list.map(site => `<a class="website-tile" href="${esc(site.url)}" target="_blank" rel="noopener">`
-        + `<img class="website-icon" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(site.domain)}&sz=32" alt="" width="16" height="16" loading="lazy" decoding="async">`
-        + `<span class="website-name">${esc(site.name)}</span>`
-        + `<span class="website-url">${esc(site.domain)}</span>`
-        + `<span class="website-category">${esc(site.category || '')}</span>`
-        + `</a>`).join('');
+      const byCluster = new Map();
+      MACRO_CLUSTERS.forEach(c => byCluster.set(c.id, []));
+      list.forEach(s => {
+        if (!byCluster.has(s.clusterId)) byCluster.set(s.clusterId, []);
+        byCluster.get(s.clusterId).push(s);
+      });
+
+      wrap.innerHTML = MACRO_CLUSTERS
+        .filter(c => (byCluster.get(c.id) || []).length > 0)
+        .map(c => {
+          const items = byCluster.get(c.id);
+          return `<div class="cluster-group-box">`
+            + `<div class="cluster-group-head">`
+            + `<div class="cluster-group-title"><span class="cluster-dot" style="background:var(${c.colorVar});width:10px;height:10px;"></span>${esc(c.label)}</div>`
+            + `<span class="atlas-card-sub">${items.length} source${items.length === 1 ? '' : 's'}</span>`
+            + `</div>`
+            + `<div class="website-grid" style="margin-top:0;border-top:0;">${items.map(buildRowHtml).join('')}</div>`
+            + `</div>`;
+        }).join('');
+      bindRowInteractions(wrap);
     }
+
+    // === Interactive Intellectual Universe (Canvas: Semantic Bridges / Growth Spiral / Format Orbits) ===
+    const Constellation = (() => {
+      let nodes = [];
+      let hubs = [];
+      let nodeByUrl = new Map();
+      let rafId = 0;
+      let hoveredNode = null;
+      let draggingNode = null;
+      let panning = false;
+      let panStart = { x: 0, y: 0 };
+      let cam = { x: 0, y: 0, z: 1 };
+      let dragMoved = false;
+      let initialized = false;
+      let width = 800;
+      let height = 580;
+
+      function buildGraph() {
+        const canvas = $('#constellation-canvas');
+        if (!canvas) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = Math.max(320, rect.width || 800);
+        height = Math.max(400, rect.height || 580);
+
+        const cx = width / 2;
+        const cy = height / 2;
+
+        if (currentLens === 'format') {
+          const colors = ['--c-write', '--c-ai', '--c-sys', '--c-design', '--c-mkt'];
+          const rx = width * 0.32;
+          const ry = height * 0.29;
+          hubs = FORMAT_TYPES.map((fmt, idx) => {
+            const angle = (idx / FORMAT_TYPES.length) * Math.PI * 2 - Math.PI / 2;
+            return { id: fmt, label: fmt, colorVar: colors[idx % colors.length], x: cx + Math.cos(angle) * rx, y: cy + Math.sin(angle) * ry, type: 'format' };
+          });
+          const hubMap = new Map(hubs.map(h => [h.id, h]));
+          nodes = WEBSITES.map((s, idx) => {
+            const hub = hubMap.get(s.format) || hubs[0];
+            const a = (idx * 2.399963) % (Math.PI * 2);
+            const dist = 28 + ((idx % 10) * 9);
+            return { site: s, hub, x: hub.x + Math.cos(a) * dist, y: hub.y + Math.sin(a) * dist, vx: 0, vy: 0, r: s.isNew ? 4.8 : 3.5 };
+          });
+          for (let step = 0; step < 50; step++) tickPhysics(0.45);
+        } else if (currentLens === 'spiral') {
+          hubs = [];
+          const sorted = [...WEBSITES].sort((a, b) => a.order - b.order);
+          const maxR = Math.min(width, height) * 0.43;
+          nodes = sorted.map((s, idx) => {
+            const t = (idx + 1) / (sorted.length || 1);
+            const angle = idx * 0.42;
+            const rad = 22 + Math.sqrt(t) * maxR;
+            return {
+              site: s,
+              hub: { x: cx, y: cy, colorVar: s.clusterColorVar },
+              x: cx + Math.cos(angle) * rad,
+              y: cy + Math.sin(angle) * rad,
+              vx: 0,
+              vy: 0,
+              r: s.isNew ? 5 : 3.6
+            };
+          });
+        } else {
+          // Semantic Bridges Lens
+          const rx = width * 0.31;
+          const ry = height * 0.29;
+          hubs = MACRO_CLUSTERS.map((c, idx) => {
+            const angle = (idx / MACRO_CLUSTERS.length) * Math.PI * 2 - Math.PI / 2;
+            return { id: c.id, label: c.label, colorVar: c.colorVar, x: cx + Math.cos(angle) * rx, y: cy + Math.sin(angle) * ry, type: 'cluster' };
+          });
+          const hubMap = new Map(hubs.map(h => [h.id, h]));
+          nodes = WEBSITES.map((s, idx) => {
+            const hub = hubMap.get(s.clusterId) || hubs[0];
+            const a = (idx * 2.399963) % (Math.PI * 2);
+            const dist = 32 + ((idx % 10) * 10);
+            return { site: s, hub, x: hub.x + Math.cos(a) * dist, y: hub.y + Math.sin(a) * dist, vx: 0, vy: 0, r: Math.min(6.2, 3.2 + (s.bridgeCount * 0.25)) };
+          });
+          nodeByUrl = new Map(nodes.map(n => [n.site.url, n]));
+          for (let step = 0; step < 65; step++) tickPhysics(0.45);
+        }
+
+        nodeByUrl = new Map(nodes.map(n => [n.site.url, n]));
+        initialized = true;
+      }
+
+      function tickPhysics(damping = 0.72) {
+        if (currentLens === 'spiral') return;
+        const len = nodes.length;
+        for (let i = 0; i < len; i++) {
+          const a = nodes[i];
+          if (a === draggingNode) continue;
+
+          a.vx += (a.hub.x - a.x) * 0.024;
+          a.vy += (a.hub.y - a.y) * 0.024;
+
+          for (let j = i + 1; j < len; j++) {
+            const b = nodes[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 > 0.5 && d2 < 950) {
+              const force = 14 / d2;
+              const fx = dx * force;
+              const fy = dy * force;
+              a.vx -= fx;
+              a.vy -= fy;
+              if (b !== draggingNode) {
+                b.vx += fx;
+                b.vy += fy;
+              }
+            }
+          }
+
+          a.vx *= damping;
+          a.vy *= damping;
+          a.x = Math.max(26, Math.min(width - 26, a.x + a.vx));
+          a.y = Math.max(30, Math.min(height - 26, a.y + a.vy));
+        }
+
+        // Cross-cluster semantic bridge attraction pulls connected ideas gently toward each other
+        if (currentLens === 'semantic' && SEMANTIC_BRIDGES.length) {
+          for (const e of SEMANTIC_BRIDGES) {
+            const na = nodeByUrl.get(e.a.url);
+            const nb = nodeByUrl.get(e.b.url);
+            if (!na || !nb) continue;
+            const dx = nb.x - na.x;
+            const dy = nb.y - na.y;
+            const pull = 0.0022 * Math.min(3, e.weight);
+            if (na !== draggingNode) { na.x += dx * pull; na.y += dy * pull; }
+            if (nb !== draggingNode) { nb.x -= dx * pull; nb.y -= dy * pull; }
+          }
+        }
+      }
+
+      function toWorld(sx, sy) {
+        return { x: (sx - cam.x) / cam.z, y: (sy - cam.y) / cam.z };
+      }
+
+      function draw() {
+        const canvas = $('#constellation-canvas');
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.save();
+        ctx.translate(cam.x, cam.y);
+        ctx.scale(cam.z, cam.z);
+
+        const bg = getCssVar('--bg', '#111');
+        const ink = getCssVar('--ink', '#eee');
+        const muted = getCssVar('--muted', '#999');
+        const linkColor = getCssVar('--link', '#60a5fa');
+        const activeSet = new Set(FILTERED_SITES.map(s => s.url));
+        const isFiltered = FILTERED_SITES.length !== WEBSITES.length;
+
+        const hoverNeighbors = new Set();
+        const hoverEdges = [];
+        if (hoveredNode) {
+          SEMANTIC_BRIDGES.forEach(e => {
+            if (e.a.url === hoveredNode.site.url) { hoverNeighbors.add(e.b.url); hoverEdges.push(e); }
+            else if (e.b.url === hoveredNode.site.url) { hoverNeighbors.add(e.a.url); hoverEdges.push(e); }
+          });
+        }
+
+        // 1. Draw subtle background cross-cluster Bezier bridges (or spiral spine)
+        if (currentLens === 'spiral') {
+          ctx.beginPath();
+          nodes.forEach((n, i) => {
+            if (n.site.order > timelineCutoff) return;
+            if (i === 0) ctx.moveTo(n.x, n.y);
+            else ctx.lineTo(n.x, n.y);
+          });
+          ctx.strokeStyle = muted;
+          ctx.globalAlpha = 0.22;
+          ctx.lineWidth = 1 / cam.z;
+          ctx.stroke();
+        } else {
+          // Cross-cluster bridges
+          SEMANTIC_BRIDGES.forEach(e => {
+            if (e.a.order > timelineCutoff || e.b.order > timelineCutoff) return;
+            const na = nodeByUrl.get(e.a.url);
+            const nb = nodeByUrl.get(e.b.url);
+            if (!na || !nb) return;
+            const mx = (na.x + nb.x) / 2 + (nb.y - na.y) * 0.12;
+            const my = (na.y + nb.y) / 2 + (na.x - nb.x) * 0.12;
+            ctx.beginPath();
+            ctx.moveTo(na.x, na.y);
+            ctx.quadraticCurveTo(mx, my, nb.x, nb.y);
+            ctx.strokeStyle = linkColor;
+            ctx.globalAlpha = hoveredNode ? 0.04 : 0.11;
+            ctx.lineWidth = 0.8 / cam.z;
+            ctx.stroke();
+          });
+
+          // Hub spokes
+          nodes.forEach(n => {
+            if (n.site.order > timelineCutoff) return;
+            const matched = activeSet.has(n.site.url);
+            ctx.beginPath();
+            ctx.moveTo(n.hub.x, n.hub.y);
+            ctx.lineTo(n.x, n.y);
+            ctx.strokeStyle = getCssVar(n.hub.colorVar, linkColor);
+            ctx.globalAlpha = hoveredNode ? 0.05 : (matched ? (isFiltered ? 0.25 : 0.12) : 0.03);
+            ctx.lineWidth = 0.7 / cam.z;
+            ctx.stroke();
+          });
+        }
+
+        // 2. Highlight hovered node's semantic bridges vividly
+        if (hoveredNode && hoverEdges.length) {
+          hoverEdges.forEach(e => {
+            const na = nodeByUrl.get(e.a.url);
+            const nb = nodeByUrl.get(e.b.url);
+            if (!na || !nb) return;
+            const mx = (na.x + nb.x) / 2 + (nb.y - na.y) * 0.14;
+            const my = (na.y + nb.y) / 2 + (na.x - nb.x) * 0.14;
+            ctx.beginPath();
+            ctx.moveTo(na.x, na.y);
+            ctx.quadraticCurveTo(mx, my, nb.x, nb.y);
+            ctx.strokeStyle = linkColor;
+            ctx.globalAlpha = 0.88;
+            ctx.lineWidth = 1.6 / cam.z;
+            ctx.stroke();
+          });
+        }
+
+        // 3. Draw star nodes
+        nodes.forEach(n => {
+          if (n.site.order > timelineCutoff) return;
+          const matched = activeSet.has(n.site.url);
+          const isSaved = SAVED_URLS.has(n.site.url);
+          const isHover = hoveredNode === n;
+          const isNeighbor = hoverNeighbors.has(n.site.url);
+          const color = getCssVar(n.site.clusterColorVar, linkColor);
+
+          let alpha = matched ? 0.9 : 0.12;
+          if (hoveredNode && !isHover && !isNeighbor) alpha = 0.18;
+
+          const baseR = n.r / Math.sqrt(cam.z);
+          const radius = isHover ? baseR + 3 : (isNeighbor ? baseR + 1.8 : baseR);
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = (matched && isFiltered) || isNeighbor ? linkColor : color;
+          ctx.globalAlpha = alpha;
+          ctx.fill();
+
+          if (isSaved || isHover || isNeighbor) {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, radius + 2.5 / cam.z, 0, Math.PI * 2);
+            ctx.strokeStyle = isHover ? ink : (isNeighbor ? linkColor : '#f59e0b');
+            ctx.lineWidth = 1.4 / cam.z;
+            ctx.globalAlpha = 0.95;
+            ctx.stroke();
+          }
+
+          if (isHover || isNeighbor || (isFiltered && FILTERED_SITES.length <= 16 && matched)) {
+            ctx.globalAlpha = 0.96;
+            ctx.font = `${Math.max(9, 11 / cam.z)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+            ctx.fillStyle = ink;
+            ctx.fillText(n.site.name, n.x + radius + 5 / cam.z, n.y + 3 / cam.z);
+          }
+        });
+
+        // 4. Clean non-overlapping Pill Labels for Hubs
+        ctx.font = `700 ${10 / Math.sqrt(cam.z)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        ctx.textAlign = 'center';
+        hubs.forEach(h => {
+          const color = getCssVar(h.colorVar, ink);
+          const text = h.label.toUpperCase();
+          const tw = ctx.measureText(text).width + 14 / Math.sqrt(cam.z);
+          const th = 18 / Math.sqrt(cam.z);
+          const bx = h.x - tw / 2;
+          const by = h.y - th / 2;
+
+          ctx.globalAlpha = 0.92;
+          ctx.fillStyle = bg;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.5 / cam.z;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(bx, by, tw, th, 4 / cam.z);
+          else ctx.rect(bx, by, tw, th);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = ink;
+          ctx.fillText(text, h.x, h.y + 3.5 / Math.sqrt(cam.z));
+        });
+
+        if (currentLens === 'spiral') {
+          ctx.globalAlpha = 0.7;
+          ctx.fillStyle = muted;
+          ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillText('ENTRY #1 (CORE)', width / 2, height / 2 + 12);
+        }
+
+        ctx.restore();
+        ctx.textAlign = 'left';
+        ctx.globalAlpha = 1;
+      }
+
+      function bindCanvasEvents() {
+        const canvas = $('#constellation-canvas');
+        const tooltip = $('#graph-tooltip');
+        if (!canvas || canvas.dataset.bound) return;
+        canvas.dataset.bound = '1';
+
+        const getScreenPos = (e) => {
+          const r = canvas.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        };
+
+        const findNode = (wx, wy) => {
+          let best = null;
+          let bestDist = (13 / cam.z) * (13 / cam.z);
+          for (const n of nodes) {
+            if (n.site.order > timelineCutoff) continue;
+            const dx = n.x - wx;
+            const dy = n.y - wy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < bestDist) {
+              bestDist = d2;
+              best = n;
+            }
+          }
+          return best;
+        };
+
+        canvas.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          const sp = getScreenPos(e);
+          const factor = e.deltaY < 0 ? 1.12 : 0.89;
+          const nextZ = Math.max(0.55, Math.min(3.5, cam.z * factor));
+          cam.x = sp.x - ((sp.x - cam.x) / cam.z) * nextZ;
+          cam.y = sp.y - ((sp.y - cam.y) / cam.z) * nextZ;
+          cam.z = nextZ;
+          draw();
+        }, { passive: false });
+
+        canvas.addEventListener('pointermove', (e) => {
+          const sp = getScreenPos(e);
+          const wp = toWorld(sp.x, sp.y);
+          if (draggingNode) {
+            dragMoved = true;
+            draggingNode.x = wp.x;
+            draggingNode.y = wp.y;
+            draggingNode.vx = 0;
+            draggingNode.vy = 0;
+            draw();
+            return;
+          }
+          if (panning) {
+            cam.x = sp.x - panStart.x;
+            cam.y = sp.y - panStart.y;
+            draw();
+            return;
+          }
+
+          const hit = findNode(wp.x, wp.y);
+          hoveredNode = hit;
+          canvas.classList.toggle('is-hovering', Boolean(hit));
+          if (hit && tooltip) {
+            const reasons = hit.site.bridgeReasons ? Array.from(hit.site.bridgeReasons).slice(0, 4).join(', ') : '';
+            tooltip.style.display = 'block';
+            tooltip.style.left = `${Math.min(width - 260, sp.x + 14)}px`;
+            tooltip.style.top = `${Math.max(8, sp.y - 22)}px`;
+            tooltip.innerHTML = `<strong>${esc(hit.site.name)}</strong>`
+              + `<span>${esc(hit.site.domain)} · ${esc(hit.site.category)} · ${esc(hit.site.format)}</span>`
+              + `<span>Entry #${hit.site.order}${hit.site.bridgeCount ? ` · ${hit.site.bridgeCount} cross-cluster bridges` : ''}${reasons ? ` (${esc(reasons)})` : ''}</span>`;
+          } else if (tooltip) {
+            tooltip.style.display = 'none';
+          }
+          draw();
+        });
+
+        canvas.addEventListener('pointerdown', (e) => {
+          const sp = getScreenPos(e);
+          const wp = toWorld(sp.x, sp.y);
+          const hit = findNode(wp.x, wp.y);
+          dragMoved = false;
+          if (hit) {
+            draggingNode = hit;
+            canvas.setPointerCapture(e.pointerId);
+          } else {
+            // Check hub pill click first
+            let hitHub = null;
+            for (const h of hubs) {
+              if (Math.abs(h.x - wp.x) < 62 && Math.abs(h.y - wp.y) < 14) {
+                hitHub = h;
+                break;
+              }
+            }
+            if (hitHub) {
+              if (hitHub.type === 'cluster') {
+                currentCluster = currentCluster === hitHub.id ? 'all' : hitHub.id;
+                currentCategory = 'All';
+                renderClusterPills();
+                renderCategoryFilters();
+                handleFilter();
+              } else if (hitHub.type === 'format') {
+                currentFormat = currentFormat === hitHub.id ? 'all' : hitHub.id;
+                renderFormatPills();
+                handleFilter();
+              }
+            } else {
+              panning = true;
+              panStart = { x: sp.x - cam.x, y: sp.y - cam.y };
+              canvas.setPointerCapture(e.pointerId);
+            }
+          }
+        });
+
+        canvas.addEventListener('pointerup', (e) => {
+          if (draggingNode) {
+            const clicked = draggingNode;
+            draggingNode = null;
+            try { canvas.releasePointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+            if (!dragMoved) renderSpotlight(clicked.site);
+          }
+          if (panning) {
+            panning = false;
+            try { canvas.releasePointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+          }
+        });
+
+        canvas.addEventListener('pointerleave', () => {
+          hoveredNode = null;
+          if (tooltip) tooltip.style.display = 'none';
+          draw();
+        });
+
+        window.addEventListener('resize', () => {
+          if (currentView === 'constellation') {
+            buildGraph();
+            draw();
+          }
+        });
+      }
+
+      function loop() {
+        tickPhysics(0.75);
+        draw();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function setLens(lens) {
+        currentLens = lens;
+        cam = { x: 0, y: 0, z: 1 };
+        buildGraph();
+        draw();
+      }
+
+      function resetCamera() {
+        cam = { x: 0, y: 0, z: 1 };
+        draw();
+      }
+
+      function start() {
+        if (!initialized) buildGraph();
+        bindCanvasEvents();
+        stop();
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || currentLens === 'spiral') draw();
+        else loop();
+      }
+
+      function stop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }
+
+      function reheat() {
+        cam = { x: 0, y: 0, z: 1 };
+        buildGraph();
+        draw();
+      }
+
+      return { start, stop, reheat, setLens, resetCamera, drawOnce: draw };
+    })();
     function renderBlogList() {
       const list = $('#blog-list');
       const posts = [...BLOG_POSTS].sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -1486,14 +4214,42 @@
       if (!window.location.hash) window.location.hash = '#about';
       handleHash();
 
-      // Mobile menu toggle (added)
+      // Mobile menu toggle
       const toggle = document.getElementById('menu-toggle');
       const menu = document.getElementById('mobile-menu');
       if (toggle && menu) {
-        toggle.addEventListener('click', () => {
-          const isOpen = menu.style.display === 'block';
-          menu.style.display = isOpen ? 'none' : 'block';
-          toggle.setAttribute('aria-expanded', String(!isOpen));
+        const isOpen = () => menu.classList.contains('open');
+        const setMenu = (open) => {
+          menu.classList.toggle('open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          toggle.textContent = open ? '✕' : '☰';
+        };
+
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setMenu(!isOpen());
+        });
+
+        // Tapping a destination should reveal it, not leave the menu on top of it
+        menu.addEventListener('click', (e) => {
+          if (e.target.closest('a')) setMenu(false);
+        });
+
+        document.addEventListener('click', (e) => {
+          if (isOpen() && !menu.contains(e.target) && e.target !== toggle) setMenu(false);
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && isOpen()) {
+            setMenu(false);
+            toggle.focus();
+          }
+        });
+
+        // Leaving mobile width should never strand an open panel
+        window.addEventListener('resize', () => {
+          if (isOpen() && window.innerWidth > 768) setMenu(false);
         });
       }
     });
